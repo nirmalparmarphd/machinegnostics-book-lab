@@ -1,0 +1,4 @@
+traditional  training    MSE 0.0279  R2 0.9483
+traditional  validation  MSE 0.1152  R2 0.8138
+MAGNET       training    MSE 0.0112  R2 0.9793
+MAGNET       validation  MSE 0.0798  R2 0.8709

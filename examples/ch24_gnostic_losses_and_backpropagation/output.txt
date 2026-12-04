@@ -1,0 +1,10 @@
+InfidelityLoss         1.7419  formula   1.7419
+FidelityLoss           0.7724  formula   0.7724
+RSSLoss                1.2567  formula   1.2567
+ISSLoss               13.6000  formula  13.6000
+ResidualEntropyLoss    0.9695  formula   0.9695
+InfidelityLoss       final loss   1.0261  MSE 0.0126
+FidelityLoss         final loss   0.9773  MSE 0.0120
+RSSLoss              final loss   1.7242  MSE 0.0161
+ISSLoss              final loss   1.2400  MSE 0.0095
+ResidualEntropyLoss  final loss   0.0414  MSE 0.0105

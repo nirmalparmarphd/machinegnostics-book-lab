@@ -1,0 +1,4 @@
+true line       intercept, slope: 3.00 2.00
+least squares   intercept, slope: 4.70 2.04
+gnostic         intercept, slope: 3.28 1.95
+largest gap from the true curve: least squares 2.19, gnostic 0.51

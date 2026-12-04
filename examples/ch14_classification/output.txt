@@ -1,0 +1,2 @@
+two classes   test accuracy  standard: 0.918  gnostic: 0.985
+three classes test accuracy  standard: 0.971  gnostic: 0.989

@@ -1,0 +1,4 @@
+12-month forecast, gap from the true pattern (RMSE)
+  standard autoregression (least squares): 0.345
+  gnostic AutoRegressor, 12 lags:          0.134
+  gnostic SARIMA, yearly season:           0.296

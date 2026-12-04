@@ -1,0 +1,11 @@
+homogeneous: False
+sample bounds LSB, USB: -14.1 10.0
+cluster ELDF LCB, UCB: -6.19 10.0
+cluster QLDF LCB, UCB: 5.49 5.72
+ClusterAnalysis LCB, UCB: -6.59 10.0
+IntervalAnalysis typical ZL, ZU: 1.76 8.96
+IntervalAnalysis tolerance Z0L, Z0, Z0U: 4.87 5.49 6.1
+IntervalAnalysis probable LB, UB: -18.8 24.34
+IntervalAnalysis sample LSB, USB: -14.1 10.6
+DataIntervals typical ZL, ZU: 0.64 9.25
+DataIntervals tolerance Z0L, Z0U: 5.01 6.01

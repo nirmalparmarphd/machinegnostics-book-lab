@@ -1,0 +1,6 @@
+clean, least squares: slope 2.03
+clean, gnostic:       slope 2.03
+clean, lowest weight: reading 8
+bad, least squares:   slope 1.37
+bad, gnostic:         slope 2.0
+bad, lowest weight:   reading 12

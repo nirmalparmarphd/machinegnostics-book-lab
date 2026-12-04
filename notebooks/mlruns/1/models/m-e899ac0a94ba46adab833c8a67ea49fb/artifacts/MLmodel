@@ -1,0 +1,14 @@
+artifact_path: /Users/nirmal/Documents/nirmal_docs/code_base/machinegnostics-book/notebooks/mlruns/1/models/m-e899ac0a94ba46adab833c8a67ea49fb/artifacts
+flavors:
+  machinegnostics:
+    loader_module: machinegnostics.integration.mlflow_flavor
+    model_data: model.pkl
+  python_function:
+    loader_module: machinegnostics.integration.mlflow_flavor
+    model_data: model.pkl
+mlflow_version: 3.18.0
+model_id: m-e899ac0a94ba46adab833c8a67ea49fb
+model_uuid: m-e899ac0a94ba46adab833c8a67ea49fb
+prompts: null
+run_id: 5c7a6fbb86e241b589085cdcfd76e648
+utc_time_created: '2026-12-04 11:28:32.779687'

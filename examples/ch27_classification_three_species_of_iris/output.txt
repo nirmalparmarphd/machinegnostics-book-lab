@@ -1,0 +1,25 @@
+150 flowers, 4 measurements, 3 species
+measurement     mean     z0      S homogeneous  peaks at S=0.5
+sepal length    5.84   5.79  1.433 True         1
+sepal width     3.05   3.04  1.089 True         1
+petal length    3.76   3.97  2.265 True         2
+petal width     1.20   1.24  2.170 True         2
+petal length, EGDF density peaks: [3.97]
+petal length, ELDF density peaks: [1.47 4.79]
+Iris-setosa      homogeneous: [True, True, True, True]
+Iris-versicolor  homogeneous: [True, True, True, True]
+Iris-virginica   homogeneous: [False, True, True, True]
+petal length  centre  tolerance     typical       sample bounds
+setosa         1.46  [1.46, 1.46]  [1.34, 1.64]  [0.98, 1.92]
+versicolor     4.35  [4.34, 4.37]  [3.41, 4.68]  [2.95, 5.15]
+virginica      5.52  [5.49, 5.53]  [5.19, 6.27]  [4.44, 6.96]
+virginica sepal length: lowest fidelity 0.020 for flower 107 (4.9 cm)
+versicolor petal length with fault: mean 7.32  z0 4.47  homogeneous False
+two lowest fidelities [0.04 0.04], median 0.656
+other versicolor   4.48  [4.45, 4.52]  [4.07, 4.89]  [3.25, 5.15]
+flagged [39. 45.] members of the other versicolor: [False False]
+set aside 5 of 75 training flowers; both faulty flowers among them: True
+mean test accuracy over 10 splits
+                            logistic screened logist.2 gnostic2
+Part A, data as published      0.963    0.964    0.953    0.951
+Part B, two flowers in mm      0.839    0.963    0.949    0.959

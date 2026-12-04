@@ -1,0 +1,6 @@
+traditional  accuracy  training 0.9850  validation 1.0000
+MAGNET       accuracy  training 1.0000  validation 1.0000
+loss scale S = 0.5: training accuracy 1.0000
+loss scale S = 1.0: training accuracy 1.0000
+loss scale S = 1.5: training accuracy 0.9975
+loss scale S = 2.0: training accuracy 0.9800

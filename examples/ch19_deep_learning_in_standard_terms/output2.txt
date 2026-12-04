@@ -1,0 +1,5 @@
+RuntimeConfig(device='cpu', dtype='float64', seed=42, deterministic=False)
+Tensor(shape=(7,), device=cpu, requires_grad=True) torch.float64
+autograd: [ 0.1174  0.4022  1.123  -0.     -1.123  -0.4022 -0.1174]
+formula:  [ 0.1174  0.4022  1.123  -0.     -1.123  -0.4022 -0.1174]
+Tensor(shape=(7,), device=cpu, requires_grad=False) [-0.9975 -0.8415 -0.4794]

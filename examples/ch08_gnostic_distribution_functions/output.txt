@@ -1,0 +1,6 @@
+EGDF with outlier   : z0 50.27  S_global 0.104
+  data bounds DLB 48.90 DUB 80.00  probable bounds LB 14.68 UB 268.39
+ELDF with outlier   : z0 50.05  S_local 0.503
+EGDF without outlier: z0 50.09  S_global 1.794
+  data bounds DLB 48.90 DUB 51.00  probable bounds LB 48.26 UB 52.72
+ELDF without outlier: z0 50.33  S_local 1.205

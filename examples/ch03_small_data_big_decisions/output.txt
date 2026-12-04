@@ -1,0 +1,9 @@
+Readings needed for a 95% confidence interval of the mean
+  margin sigma/2  ->   16 readings
+  margin sigma/4  ->   62 readings
+  margin sigma/10 ->  385 readings
+
+Audit, target sigma/4 (62 readings)
+  Batch release        40  small  resolve with Machine Gnostics
+  Pump service         30  small  add the gnostic lens
+  Checkout page   2000000  big    statistics, gnostic check

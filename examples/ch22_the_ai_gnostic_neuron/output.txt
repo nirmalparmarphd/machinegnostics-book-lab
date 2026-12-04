@@ -1,0 +1,13 @@
+AND traditional  accuracy 1.0  predictions [0. 0. 0. 1.]  loss 0.0900
+AND gnostic      accuracy 1.0  predictions [0. 0. 0. 1.]  loss 1.0004
+    learned by the neuron: S = 0.501, z0 = 0.696
+OR  traditional  accuracy 1.0  predictions [0. 1. 1. 1.]  loss 0.0621
+OR  gnostic      accuracy 1.0  predictions [0. 1. 1. 1.]  loss 1.4716
+    learned by the neuron: S = 1.247, z0 = 0.351
+XOR traditional  accuracy 0.5  predictions [0. 0. 1. 1.]  loss 0.2505
+XOR gnostic      accuracy 1.0  predictions [0. 1. 1. 0.]  loss 1.0005
+    learned by the neuron: S = 0.858, z0 = 0.471
+loss scale S = 0.5: accuracy 1.0, loss 1.0028
+loss scale S = 1.0: accuracy 1.0, loss 1.0046
+loss scale S = 1.5: accuracy 1.0, loss 1.0071
+loss scale S = 2.0: accuracy 1.0, loss 1.0101

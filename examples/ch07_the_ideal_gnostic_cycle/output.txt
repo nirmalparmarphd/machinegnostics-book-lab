@@ -1,0 +1,7 @@
+reading Z:   [50. 55. 65. 80.]
+f_j:         [1.     1.0182 1.1409 1.4753]
+f_i:         [1.     0.9821 0.8765 0.6778]
+RE:          [0.     0.0361 0.2643 0.7975]
+RE never negative?       True
+RE equals E_j + E_i?     True
+RE equals h_j^2 / f_j?   True

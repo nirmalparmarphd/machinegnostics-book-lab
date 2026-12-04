@@ -1,0 +1,7 @@
+weight f_i:           [1.     0.9997 0.9999 0.9993 1.    ]
+relevance h_i:        [ 0.      0.0258 -0.0167  0.0364 -0.0061]
+probability p_i:      [0.5    0.4871 0.5083 0.4818 0.503 ]
+library pj (real):     [0.5    0.4871 0.5083 0.4818 0.503 ]
+information I_j:       [0.6931 0.6928 0.693  0.6925 0.6931]
+library infoj:         [0.6931 0.6928 0.693  0.6925 0.6931]
+relative residual entropy RRE: 0.846

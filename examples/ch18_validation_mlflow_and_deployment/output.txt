@@ -1,0 +1,5 @@
+degree 1: test accuracy 0.867
+degree 2: test accuracy 0.883
+degree 3: test accuracy 0.933
+degree 5: test accuracy 0.933
+reloaded model gives the same predictions: True

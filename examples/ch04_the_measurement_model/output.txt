@@ -1,0 +1,6 @@
+first five readings: [55.37 44.   51.06 48.6  48.88]
+first five uncertainties: [ 0.102 -0.128  0.021 -0.028 -0.023]
+Phi from data equals Phi? True
+same uncertainties in millimetres? True
+true value 5:   negative readings 1.8 %
+true value 500: negative readings 0.0 %

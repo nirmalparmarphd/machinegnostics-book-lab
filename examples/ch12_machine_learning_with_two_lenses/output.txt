@@ -1,0 +1,13 @@
+least squares  intercept, slope: 8.58 6.12
+gnostic        intercept, slope: 2.29 9.66
+sum of the weights: 1.0
+reading  1   y =   1.99   weight = 0.080
+reading  2   y =   2.95   weight = 0.052
+reading  3   y =  34.74   weight = 0.000
+reading  4   y =  10.71   weight = 0.126
+reading  5   y =   9.42   weight = 0.105
+reading  6   y =  11.64   weight = 0.128
+reading  7   y =  17.49   weight = 0.081
+reading  8   y =  18.09   weight = 0.160
+reading  9   y =  17.84   weight = 0.138
+reading 10   y =  22.09   weight = 0.131

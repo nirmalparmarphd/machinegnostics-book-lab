@@ -1,0 +1,4 @@
+least squares: slope 1.37 intercept 3.23
+gnostic:       slope 2.0 intercept 0.84
+bad reading weight: 0.0
+largest clean weight: 0.143

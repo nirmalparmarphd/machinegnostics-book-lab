@@ -1,0 +1,4 @@
+gap from the true curve (RMSE)   weights off   weights on
+tree                                 0.599        0.415
+forest                               0.462        0.099
+boosting                             0.809        0.100

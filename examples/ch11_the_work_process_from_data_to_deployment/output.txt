@@ -1,0 +1,5 @@
+standard test R2: 0.966
+gnostic  test R2: 0.992
+standard intercept, slope: 2.88 1.8
+gnostic  intercept, slope: 1.05 1.99
+bad readings in the test set: 0

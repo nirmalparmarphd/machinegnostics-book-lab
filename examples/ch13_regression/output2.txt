@@ -1,0 +1,4 @@
+I    least squares 3.000 0.500   gnostic 2.914 0.507
+II   least squares 3.001 0.500   gnostic 3.299 0.500
+III  least squares 3.002 0.500   gnostic 4.005 0.345
+IV   least squares 3.002 0.500   gnostic 3.026 0.499

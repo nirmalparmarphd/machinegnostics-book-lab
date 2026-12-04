@@ -1,0 +1,6 @@
+automatic scale: homogeneous? True peaks 1
+fixed scale 0.05: homogeneous? False peaks 2
+spread, low level:  0.01
+spread, high level: 0.279
+level-dependent noise: heteroscedastic
+constant noise:        homoscedastic

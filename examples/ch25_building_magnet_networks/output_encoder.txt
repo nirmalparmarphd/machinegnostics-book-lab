@@ -1,0 +1,2 @@
+traditional  reconstruction MSE 1.023e-01  latent ranges [0.6  1.28 1.49]
+MAGNET       reconstruction MSE 1.660e-05  latent ranges [2.09 2.28 2.6 ]

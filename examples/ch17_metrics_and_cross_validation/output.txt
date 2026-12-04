@@ -1,0 +1,11 @@
+A. Each model in its own terms
+least squares, training readings:  R2 0.653
+gnostic, training readings: robust R2 0.983  DivI 1.072  EvalMet 0.767
+gnostic, new readings: robust R2 0.983  DivI 1.088  EvalMet 0.835
+
+B. Compared on new, clean readings   least sq.  gnostic
+R2                                     0.915    0.967
+MAE                                    1.421    0.869
+GMMFE                                  1.127    1.082
+
+5-fold MAE of the gnostic model: [0.76 2.   2.59 2.84 3.17]  mean 2.27
