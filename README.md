@@ -25,7 +25,7 @@ cd examples/ch01_when_averages_lie
 python lab.py
 ```
 
-The labs were checked with library version 0.0.8. With that version, your output should match `output.txt` and the book. A newer version may print slightly different numbers. Chapter 18 also needs `mlflow`, and Chapter 29 needs `statsmodels`. The case studies of Part V (Chapters 26–31) download public data at run time, so they need an internet connection.
+The labs were checked with library version 0.0.8. With that version, your output should match `output.txt` and the book. A newer version may print slightly different numbers. Chapter 18 also needs `mlflow`, and Chapter 31 needs `statsmodels`. The case studies of Part V (Chapters 26–32) download public data at run time, so they need an internet connection.
 
 ## The library
 

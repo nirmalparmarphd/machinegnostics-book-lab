@@ -1,0 +1,21 @@
+29 determinations, from 4.88 to 5.85
+mean 5.448   standard deviation 0.221
+95% confidence interval for the mean  [5.364, 5.532]  width 0.168
+95% range for a single reading        [4.988, 5.908]  width 0.921
+EGDF: Z0 5.456  S 1.023  homogeneous True
+ELDF: Z0 5.465
+lowest fidelity 0.171: reading 3 (4.88); median of the others 0.645
+centre Z0              5.465
+tolerance interval     [5.453, 5.478]  width 0.024
+typical data interval  [5.231, 5.668]  width 0.437
+sample bounds          [4.855, 5.875]
+mean 5.448 -> 5.482   confidence interval [5.364, 5.532] -> [5.404, 5.561]
+Z0   5.465 -> 5.475   tolerance interval  [5.453, 5.478] -> [5.458, 5.491]
+statistics: mean 7.177  confidence interval [3.626, 10.727]  range for a reading [-12.272, 26.625]
+gnostic: homogeneous False; fidelity below 0.1 for reading(s) [11]: [55.7]
+intervals of the other 28 readings: Z0 5.448  tolerance [5.436, 5.462]  typical [5.238, 5.625]
+data                     mean  95% CI               Z0  tolerance        typical
+as published            5.448  [5.364, 5.532]    5.465  [5.453, 5.478]   [5.231, 5.668]
+reading 3 as 5.88       5.482  [5.404, 5.561]    5.475  [5.458, 5.491]   [5.297, 5.676]
+with the fault          7.177  [3.626, 10.727]   5.448  [5.436, 5.462]   [5.238, 5.625]
+modern value of the density, for context: 5.517

@@ -46,3 +46,34 @@ def interval_rows(ax, rows, pal, xlabel):
               fontsize=8, frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=5,
               handlelength=1.6, columnspacing=1.2)
     tidy(ax)
+
+
+def gdf_panels(axes, fits, pal, xlabel, z=None, loc="upper left"):
+    """One panel per fitted distribution: the distribution function
+    (solid, left axis) with its density overlaid (dashed, right axis).
+    fits: list of (fitted EGDF/ELDF, name), one per axis in axes;
+    z: the readings, drawn as ticks under each panel."""
+    import numpy as np
+    from matplotlib.lines import Line2D
+    for ax, (gdf, name) in zip(axes, fits):
+        r = gdf.results()
+        x = gdf.di_points_n
+        df = r[f"{name.lower()}_points"]
+        ax.plot(x, df, color=pal["gn"], lw=1.6)
+        ax.set_ylim(-0.08, 1.05)
+        ax.set_xlabel(xlabel)
+        ax.set_ylabel(f"{name} (distribution function)")
+        tw = ax.twinx()
+        pdf = np.asarray(r["pdf_points"])
+        tw.plot(x, pdf, color=pal["std"], lw=1.4, ls="--")
+        tw.set_ylim(-0.08 * pdf.max(), 1.05 * pdf.max())
+        tw.set_ylabel("density")
+        tw.spines["top"].set_visible(False)
+        if z is not None:
+            ax.plot(z, np.full(len(z), -0.04), "|", color=pal["true"], ms=6, alpha=0.7)
+        ax.legend(handles=[Line2D([], [], color=pal["gn"], lw=1.6, label=name),
+                           Line2D([], [], color=pal["std"], lw=1.4, ls="--", label=f"{name} density")]
+                  + ([Line2D([], [], color=pal["true"], marker="|", ls="", ms=7, label="readings")]
+                     if z is not None else []),
+                  fontsize=8, frameon=False, loc=loc)
+        ax.spines["top"].set_visible(False)

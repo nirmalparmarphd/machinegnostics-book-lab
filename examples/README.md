@@ -43,11 +43,12 @@ The scripts fix their random seeds, so with library version 0.0.8 your output sh
 | `ch23_a_stable_scale` | 23. A stable scale |
 | `ch24_gnostic_losses_and_backpropagation` | 24. Gnostic losses and backpropagation (about a minute) |
 | `ch25_building_magnet_networks` | 25. Building MAGNET networks (lab_moons, lab_wave, lab_encoder; each prints to `output_*.txt`) |
-| `ch26_regression_sixteen_years_of_employment` | 26. Regression: sixteen years of employment (notebook `ch26_longley.ipynb`; downloads the data) |
-| `ch27_classification_three_species_of_iris` | 27. Classification: three species of iris (notebook `ch27_iris.ipynb`; downloads the data) |
-| `ch28_clustering_three_species_of_penguin` | 28. Clustering: three species of penguin (notebook `ch28_penguins.ipynb`; downloads the data; about 2 minutes) |
-| `ch29_forecasting_three_years_of_shampoo_sales` | 29. Forecasting: three years of shampoo sales (notebook `ch29_shampoo.ipynb`; downloads the data; needs `statsmodels`) |
-| `ch30_neural_network_thyroid_function_from_five_blood_tests` | 30. Neural network: thyroid function from five blood tests (notebook `ch30_thyroid.ipynb`; downloads the data; about 6 minutes) |
-| `ch31_uncertainty_in_a_pulsating_heat_pipe` | 31. Uncertainty in a pulsating heat pipe (notebook `ch31_heatpipe.ipynb`; downloads the data; about 3 minutes) |
+| `ch26_measurement_the_density_of_the_earth` | 26. Measurement: the density of the Earth (notebook `ch26_cavendish.ipynb`; downloads the data) |
+| `ch27_uncertainty_in_a_pulsating_heat_pipe` | 27. Uncertainty in a pulsating heat pipe (notebook `ch27_heatpipe.ipynb`; downloads the data; about 3 minutes) |
+| `ch28_regression_sixteen_years_of_employment` | 28. Regression: sixteen years of employment (notebook `ch28_longley.ipynb`; downloads the data) |
+| `ch29_classification_three_species_of_iris` | 29. Classification: three species of iris (notebook `ch29_iris.ipynb`; downloads the data) |
+| `ch30_clustering_three_species_of_penguin` | 30. Clustering: three species of penguin (notebook `ch30_penguins.ipynb`; downloads the data; about 2 minutes) |
+| `ch31_forecasting_three_years_of_shampoo_sales` | 31. Forecasting: three years of shampoo sales (notebook `ch31_shampoo.ipynb`; downloads the data; needs `statsmodels`) |
+| `ch32_neural_network_thyroid_function_from_five_blood_tests` | 32. Neural network: thyroid function from five blood tests (notebook `ch32_thyroid.ipynb`; downloads the data; about 6 minutes) |
 
 Part IV (Chapters 19 to 25) uses the deep learning module `machinegnostics.magnet`, which is built on PyTorch; PyTorch is installed with the library. In the book these chapters show the outcome of each script as a plot, drawn by `plot.py`; the printed output is in the output files here. The scripts call `configure(device='cpu', ...)`, the setting the book was run with; the results were checked on CPU, and other devices may differ in the last digits.
