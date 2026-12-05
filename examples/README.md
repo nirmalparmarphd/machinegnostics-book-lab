@@ -45,7 +45,7 @@ The scripts fix their random seeds, so with library version 0.0.8 your output sh
 | `ch25_building_magnet_networks` | 25. Building MAGNET networks (lab_moons, lab_wave, lab_encoder; each prints to `output_*.txt`) |
 | `ch26_regression_sixteen_years_of_employment` | 26. Regression: sixteen years of employment (notebook `ch26_longley.ipynb`; downloads the data) |
 | `ch27_classification_three_species_of_iris` | 27. Classification: three species of iris (notebook `ch27_iris.ipynb`; downloads the data) |
-| `ch28_clustering_three_varieties_of_wheat` | 28. Clustering: three varieties of wheat (notebook `ch28_seeds.ipynb`; downloads the data; about 3 minutes) |
+| `ch28_clustering_three_species_of_penguin` | 28. Clustering: three species of penguin (notebook `ch28_penguins.ipynb`; downloads the data; about 2 minutes) |
 | `ch29_forecasting_three_years_of_shampoo_sales` | 29. Forecasting: three years of shampoo sales (notebook `ch29_shampoo.ipynb`; downloads the data; needs `statsmodels`) |
 | `ch30_neural_network_thyroid_function_from_five_blood_tests` | 30. Neural network: thyroid function from five blood tests (notebook `ch30_thyroid.ipynb`; downloads the data; about 6 minutes) |
 | `ch31_uncertainty_in_a_pulsating_heat_pipe` | 31. Uncertainty in a pulsating heat pipe (notebook `ch31_heatpipe.ipynb`; downloads the data; about 3 minutes) |

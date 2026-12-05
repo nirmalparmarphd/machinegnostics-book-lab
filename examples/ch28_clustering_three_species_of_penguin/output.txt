@@ -1,0 +1,25 @@
+342 penguins, 4 measurements, {'Adelie': 151, 'Chinstrap': 68, 'Gentoo': 123}
+measurement           mean      z0      S  homogeneous  ELDF peaks at S=0.5
+bill_length_mm        43.9    44.1  1.295  True         [41.1 45.9]
+bill_depth_mm         17.2    17.3  1.236  True         [17.9]
+flipper_length_mm    200.9   198.6  1.750  True         [192.7 213.4]
+body_mass_g         4201.8  4111.2  1.188  True         [3762.]
+flipper length, EGDF density peaks: [198.6]
+flipper length, ELDF density peaks: [192.7 213.4]
+flipper length  centre  tolerance       typical         sample bounds
+Adelie          189.7  [189.7, 189.8]  [182.4, 195.1]  [171.0, 210.0]
+Chinstrap       195.6  [195.5, 195.8]  [189.1, 201.6]  [177.1, 212.9]
+Gentoo          216.3  [216.2, 216.3]  [211.8, 226.2]  [202.3, 231.7]
+body mass, gnostic centre z0 (g)   female    male   gap
+Adelie                               3375    4018   643
+Chinstrap                            3547    3910   364
+Gentoo                               4698    5491   793
+bill_length_mm     with fault: mean   47.3  z0   44.0  homogeneous False
+bill_depth_mm      with fault: mean   18.2  z0   17.5  homogeneous False
+flipper_length_mm  with fault: mean  227.3  z0  200.5  homogeneous False
+fidelity of the ten faulty values: max 0.005; median of the other values 0.686
+values with fidelity below 0.1: 10, all of them faulty: True
+ARI                                 k-means  gnostic
+Part A, data as published             0.922    0.922
+Part B, ten values x10 (mean of 10)    0.001    0.816
+       lowest of the 10 runs         -0.004    0.708
