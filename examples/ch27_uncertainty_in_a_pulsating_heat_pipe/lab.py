@@ -1,8 +1,8 @@
 # %% [markdown]
 # # Chapter 27. Uncertainty in a pulsating heat pipe
-# Thermal resistance of a closed-loop pulsating heat pipe at five heat
-# inputs and four inclination angles: a gnostic analysis of each group
-# of readings, set beside the classical analysis.
+# Which mounting angle gives a pulsating heat pipe the lowest thermal
+# resistance? One heat input (40 W), the evaporator at 350 K, and four
+# angles, seen through the statistical and the gnostic lens.
 
 # %%
 import numpy as np
@@ -12,112 +12,128 @@ from machinegnostics.magcal import (EGDF, ELDF, DataHomogeneity,
                                    IntervalAnalysis)
 
 # %% [markdown]
-# ## 1. The data, read from its public source
-# Water as the working fluid, the heat pipe tilted only in one plane
-# (beta = 0), and readings with the evaporator at 350-352 K, so that
-# every group is compared at the same temperature.
+# ## 1. From a big log to small data
+# The experiment logged about one row per second. One operating
+# condition, 40 W with the evaporator at 350 K, leaves a few readings
+# per angle.
 
 # %%
 URL = ("https://raw.githubusercontent.com/nirmalparmarphd/"
        "machinegnostics-clphp/main/src/database.csv")
-columns = ["Q[W]", "alpha", "beta", "Te_mean[K]", "T_pulse[K]",
-           "TR[K/W]"]
-data = pd.read_csv(URL)
-print(len(data), "rows logged")
-data = data[(data["WF"] == "DI water") & (data["beta"] == 0)]
-data = data[columns].drop_duplicates()         # one row per reading
-data = data[data["Te_mean[K]"].between(350, 352)]
-groups = data.groupby(["alpha", "Q[W]"])["TR[K/W]"]
-print(len(data), "readings in the window; readings per group:")
-print(groups.size().unstack())
+log = pd.read_csv(URL)
+print(f"{len(log):,} rows logged")
+columns = ["Q[W]", "alpha", "Te_mean[K]", "TR[K/W]"]
+readings = log[columns].drop_duplicates()      # one row per reading
+print(f"{len(readings):,} distinct readings")
+data = readings[(readings["Q[W]"] == 40)
+                & (readings["Te_mean[K]"].round() == 350)]
+groups = {a: g["TR[K/W]"].values for a, g in data.groupby("alpha")}
+print(len(data), "readings at 40 W and 350 K")
+print("readings per angle:", {a: len(z) for a, z in groups.items()})
 
 # %% [markdown]
-# ## 2. Look at each group through the gnostic lens
+# ## 2. The statistical lens: mean and 95% confidence interval
+
+# %%
+def statistics(z):
+    """Mean, standard deviation and the half-width of the 95%
+    confidence interval of the mean."""
+    n, m, s = len(z), z.mean(), z.std(ddof=1)
+    return m, s, stats.t.ppf(0.975, n - 1) * s / np.sqrt(n)
+
+
+print("angle   n   mean     s     95% CI of the mean")
+for a, z in groups.items():
+    m, s, h = statistics(z)
+    print(f"{a:4d} {len(z):4d}  {m:.3f}  {s:.3f}  "
+          f"[{m - h:.3f}, {m + h:.3f}]")
+
+# %% [markdown]
+# ## 3. The gnostic lens: centre, homogeneity, fidelity, peaks
+# EGDF centre Z0 and scale S (Chapter 8), homogeneity (Chapter 9),
+# the fidelity f_i of each reading, and the peaks of the ELDF density.
 
 # %%
 def gnostic_look(z):
-    """Fit an EGDF; return it, z0, S, homogeneity and fidelity f_i."""
-    egdf = EGDF(verbose=False, flush=False)   # flush=False keeps fi
+    """EGDF and ELDF of one group: Z0, S, homogeneity, fidelity of
+    each reading (in reading order), peaks of the ELDF density."""
+    egdf = EGDF(verbose=False, flush=False)     # flush=False keeps fi
     egdf.fit(z)
     homog = DataHomogeneity(gdf=egdf, verbose=False).fit(plot=False)
     f_i = np.empty(len(z))
     f_i[np.argsort(z)] = egdf.fi.mean(axis=0)
+    eldf = ELDF(verbose=False, flush=False)
+    eldf.fit(z)
+    x, d = eldf.di_points_n, eldf.results()["pdf_points"]
+    peaks = [x[k] for k in range(1, len(d) - 1)
+             if d[k] > d[k - 1] and d[k] >= d[k + 1]]
+    return egdf, eldf, homog, f_i, peaks
+
+
+looks = {a: gnostic_look(z) for a, z in groups.items()}
+print("angle   Z0      S   homogeneous  lowest f_i    ELDF peaks")
+for a, (egdf, eldf, homog, f_i, peaks) in looks.items():
     z0, S = egdf.results()["z0"], egdf.params["S_global"]
-    return egdf, z0, S, homog, f_i
-
-
-print("alpha   Q    n   mean     z0      S  homogeneous  lowest f_i")
-for (alpha, q), z in groups:
-    _, z0, S, homog, f_i = gnostic_look(z.values)
-    print(f"{alpha:5d} {q:4d} {len(z):4d}  {z.mean():.3f}  {z0:.3f}  "
-          f"{S:5.2f}  {str(homog):11s}  {f_i.min():.3f}")
+    low = f"{f_i.min():.2f} ({groups[a][f_i.argmin()]:.2f})"
+    print(f"{a:4d}  {z0:.3f}  {S:.2f}  {str(homog):11s}  {low}"
+          f"   {', '.join(f'{p:.3f}' for p in peaks)}")
 
 # %% [markdown]
-# ## 3. The distribution functions of the widest group
+# ## 4. Two states at 90 degrees
+# The ELDF of the vertical heat pipe has two peaks. Split its
+# readings at the valley of the density between them.
 
 # %%
-z = groups.get_group((60, 60)).values           # 60 degrees, 60 W
-egdf_w, z0, S, _, _ = gnostic_look(z)
-eldf_w = ELDF(verbose=False, flush=False)
-eldf_w.fit(z)
-print(f"60 deg, 60 W: mean {z.mean():.3f}  median {np.median(z):.3f}")
-print(f"  EGDF Z0 {z0:.3f} S {S:.2f};  ELDF Z0 "
-      f"{eldf_w.results()['z0']:.3f} S {eldf_w.params['S_local']:.2f}")
+egdf90, eldf90, _, _, peaks90 = looks[90]
+x, d = eldf90.di_points_n, eldf90.results()["pdf_points"]
+between = (x > peaks90[0]) & (x < peaks90[1])
+valley = x[between][np.argmin(d[between])]
+z90 = groups[90]
+states = {"lower": z90[z90 < valley], "upper": z90[z90 >= valley]}
+print(f"valley at {valley:.3f} K/W")
+for name, z in states.items():
+    print(f"  {name} state: {len(z):2d} readings, {z.min():.2f} to "
+          f"{z.max():.2f}, mean {z.mean():.3f}")
 
 # %% [markdown]
-# ## 4. Interval analysis of every group, beside the classical analysis
-# Classical: the 95% confidence interval of the mean, t s / sqrt(n),
-# and the spread of the readings, t s. Gnostic: the tolerance interval
-# of the centre and the typical data interval of the readings.
+# ## 5. Interval analysis (Chapter 10)
+# Tolerance interval of the centre and typical data interval of the
+# readings, for each angle and for each state at 90 degrees.
 
 # %%
-rows = []
-for (alpha, q), z in groups:
-    z = z.values
+def intervals(z):
     ia = IntervalAnalysis(verbose=False)
     ia.fit(z)
-    r = ia.results()
-    t = stats.t.ppf(0.975, len(z) - 1)
-    s = z.std(ddof=1)
-    rows.append(dict(alpha=alpha, Q=q, n=len(z), mean=z.mean(),
-                     ci=t * s / np.sqrt(len(z)), spread=t * s,
-                     **{k: r[k] for k in ("Z0", "Z0L", "Z0U", "ZL",
-                                          "ZU", "LSB", "USB")}))
-table = pd.DataFrame(rows)
-print("alpha   Q   mean  +/-CI     Z0   tolerance      typical")
-for _, g in table.iterrows():
-    print(f"{g.alpha:5.0f} {g.Q:4.0f}  {g['mean']:.3f} {g.ci:.3f}  "
-          f"{g.Z0:.3f}  [{g.Z0L:.3f}, {g.Z0U:.3f}]  "
-          f"[{g.ZL:.3f}, {g.ZU:.3f}]")
+    return ia.results()
+
+
+rows = {f"{a} deg": z for a, z in groups.items() if a != 90}
+rows.update({f"90 deg, {k} state": z for k, z in states.items()})
+results = {name: intervals(z) for name, z in rows.items()}
+print(f"{'group':19s}  Z0     tolerance        typical")
+for name, r in results.items():
+    print(f"{name:19s} {r['Z0']:.3f} [{r['Z0L']:.3f}, {r['Z0U']:.3f}]"
+          f" [{r['ZL']:.3f}, {r['ZU']:.3f}]")
 
 # %% [markdown]
-# ## 5. Like with like: widths and the shape of the spread
+# ## 6. The decision: which angle, and how firmly?
+# Compare 30 and 60 degrees by the overlap of their intervals, and
+# the worse state at 90 degrees with the other angles.
 
 # %%
-tol_w = table.Z0U - table.Z0L
-typ_w = table.ZU - table.ZL
-lower_arm = table.Z0 - table.ZL
-upper_arm = table.ZU - table.Z0
-print(f"centre: 95% CI width {2 * table.ci.min():.3f}-"
-      f"{2 * table.ci.max():.3f}, tolerance width "
-      f"{tol_w.min():.4f}-{tol_w.max():.4f} K/W")
-print(f"spread: typical width / (2 t s) from "
-      f"{(typ_w / (2 * table.spread)).min():.2f} to "
-      f"{(typ_w / (2 * table.spread)).max():.2f}, median "
-      f"{(typ_w / (2 * table.spread)).median():.2f}")
-print(f"lower arm longer in {(lower_arm > upper_arm).sum()} of "
-      f"{len(table)} groups")
-gap = (table["mean"] - table.Z0).abs()
-k = gap.idxmax()
-print(f"largest gap between mean and Z0: {gap[k]:.3f} K/W at "
-      f"{table.alpha[k]:.0f} deg, {table.Q[k]:.0f} W")
+def overlap(a, b, lo, hi):
+    return max(a[lo], b[lo]) <= min(a[hi], b[hi])
 
-# %% [markdown]
-# ## 6. The decision: which angle gives the lowest resistance?
 
-# %%
-print("   Q   lowest by mean   lowest by Z0")
-for q, g in table.groupby("Q"):
-    by_mean = g.alpha[g["mean"].idxmin()]
-    by_z0 = g.alpha[g.Z0.idxmin()]
-    print(f"{q:4.0f}   {by_mean:5.0f} deg        {by_z0:5.0f} deg")
+r30, r60 = results["30 deg"], results["60 deg"]
+print("30 and 60 deg: tolerance intervals overlap:",
+      overlap(r30, r60, "Z0L", "Z0U"))
+print("30 and 60 deg: typical data intervals overlap:",
+      overlap(r30, r60, "ZL", "ZU"))
+top90 = results["90 deg, upper state"]["ZU"]
+others = min(results[k]["ZL"] for k in ("0 deg", "30 deg", "60 deg"))
+print(f"90 deg, upper state, typical readings up to {top90:.3f} K/W")
+print(f"other angles, typical readings from {others:.3f} K/W")
+for name in ("90 deg, upper state", "90 deg, lower state"):
+    gain = 1 - results[name]["Z0"] / r30["Z0"]
+    print(f"{name}: Z0 {gain:.0%} below 30 deg")

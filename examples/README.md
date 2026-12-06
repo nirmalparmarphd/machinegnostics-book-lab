@@ -44,7 +44,7 @@ The scripts fix their random seeds, so with library version 0.0.8 your output sh
 | `ch24_gnostic_losses_and_backpropagation` | 24. Gnostic losses and backpropagation (about a minute) |
 | `ch25_building_magnet_networks` | 25. Building MAGNET networks (lab_moons, lab_wave, lab_encoder; each prints to `output_*.txt`) |
 | `ch26_measurement_the_density_of_the_earth` | 26. Measurement: the density of the Earth (notebook `ch26_cavendish.ipynb`; downloads the data) |
-| `ch27_uncertainty_in_a_pulsating_heat_pipe` | 27. Uncertainty in a pulsating heat pipe (notebook `ch27_heatpipe.ipynb`; downloads the data; about 3 minutes) |
+| `ch27_uncertainty_in_a_pulsating_heat_pipe` | 27. Uncertainty in a pulsating heat pipe (notebook `ch27_heatpipe.ipynb`; downloads the data; under a minute) |
 | `ch28_regression_sixteen_years_of_employment` | 28. Regression: sixteen years of employment (notebook `ch28_longley.ipynb`; downloads the data) |
 | `ch29_classification_three_species_of_iris` | 29. Classification: three species of iris (notebook `ch29_iris.ipynb`; downloads the data) |
 | `ch30_clustering_three_species_of_penguin` | 30. Clustering: three species of penguin (notebook `ch30_penguins.ipynb`; downloads the data; about 2 minutes) |

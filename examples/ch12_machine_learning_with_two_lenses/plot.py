@@ -49,4 +49,4 @@ def draw(path, teal, red, grey):
 
 
 draw("weights.png", "#009485", "#D84315", "#6B6B6B")
-draw("weights_bw.png", "#555555", "#000000", "#999999")
+draw("weights_bw.png", "#444444", "#000000", "#777777")

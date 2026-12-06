@@ -1,62 +1,51 @@
-# Draws the figures of Chapter 27: gdf.png, intervals.png and
-# results.png (and their _bw versions).
+# Draws the figures of Chapter 27: gdf.png and intervals.png
+# (and their _bw versions).
 import sys, runpy, io, contextlib, numpy as np
 sys.path.insert(0, "..")
 from mgplot import plt, COLOUR, GREY, tidy, save, interval_rows, gdf_panels
 
 with contextlib.redirect_stdout(io.StringIO()):
     L = runpy.run_path("lab.py")
-data, groups, table = L["data"], L["groups"], L["table"]
-G, E, zw = L["egdf_w"], L["eldf_w"], groups.get_group((60, 60)).values
+groups, looks, results, states = L["groups"], L["looks"], L["results"], L["states"]
 angles = [0, 30, 60, 90]
 marks = ["o", "s", "^", "D"]
 rng = np.random.default_rng(0)
 for P in (COLOUR, GREY):
-    cols = [P["std"], P["c3"], P["gn"], P["true"]]
-    # Figure 1: the readings, and the distribution functions of one group
-    fig = plt.figure(figsize=(10, 7.0))
-    gs = fig.add_gridspec(2, 2, hspace=0.45, wspace=0.42)
+    # Figure 1: the readings of each angle, and the distribution functions at 90 degrees
+    fig = plt.figure(figsize=(10, 6.6))
+    gs = fig.add_gridspec(2, 2, hspace=0.5, wspace=0.42, height_ratios=[1, 1.15])
     a = fig.add_subplot(gs[0, :]); b = fig.add_subplot(gs[1, 0]); c = fig.add_subplot(gs[1, 1])
     for i, al in enumerate(angles):
-        d = data[data["alpha"] == al]
-        a.plot(d["Q[W]"] + (i - 1.5) * 3 + rng.uniform(-0.6, 0.6, len(d)), d["TR[K/W]"],
-               marks[i], color=cols[i], ms=3, mfc="none", alpha=0.7, label=f"{al}°")
-    a.set_xticks([40, 60, 80, 100, 120]); a.set_xlabel("heat input Q (W)")
-    a.set_ylabel("thermal resistance TR (K/W)")
-    a.set_title("(a) Every reading, by heat input and angle", fontsize=10)
-    a.legend(title="angle", fontsize=8, title_fontsize=8, frameon=False)
-    gdf_panels((b, c), [(G, "EGDF"), (E, "ELDF")], P, "TR (K/W), 60°, 60 W", z=zw)
-    b.set_title("(b) EGDF and its density, widest group", fontsize=10)
-    c.set_title("(c) ELDF and its density, widest group", fontsize=10)
-    tidy(a); save(fig, "gdf", P)
-    # Figure 2: interval analysis of every group, centred on Z0
-    rows = []
-    for _, g in table.iterrows():
-        z = groups.get_group((g.alpha, g.Q)).values - g.Z0
-        r = {k: g[k] - g.Z0 for k in ("Z0", "Z0L", "Z0U", "ZL", "ZU", "LSB", "USB")}
-        rows.append((f"{g.alpha:.0f}°, {g.Q:.0f} W", z, r))
-    fig, ax = plt.subplots(figsize=(9, 9.5))
-    interval_rows(ax, rows, P, "TR − $Z_0$ (K/W)")
+        z = groups[al]
+        a.plot(z, i + rng.uniform(-0.18, 0.18, len(z)), marks[i], color=P["gn"], mfc="none",
+               ms=4, alpha=0.8)
+        m, _, h = L["statistics"](z)
+        a.errorbar(m, i - 0.36, xerr=h, fmt="o", color=P["std"], mfc="white", ms=4, capsize=2,
+                   lw=1, label="mean ± 95% CI" if i == 0 else None)
+    a.set_yticks(range(4)); a.set_yticklabels([f"{al}°" for al in angles]); a.set_ylim(-0.7, 3.5)
+    a.set_xlabel("thermal resistance TR (K/W)"); a.set_ylabel("angle")
+    a.set_title("(a) The readings at 40 W and 350 K, by angle", fontsize=10)
+    a.legend(fontsize=8, frameon=False, loc="lower left")
+    tidy(a)
+    egdf90, eldf90 = looks[90][0], looks[90][1]
+    gdf_panels((b, c), [(egdf90, "EGDF"), (eldf90, "ELDF")], P, "TR (K/W), 90°", z=groups[90],
+               loc="upper left")
+    b.set_title("(b) 90°: EGDF and its density, one peak", fontsize=10)
+    c.set_title("(c) 90°: ELDF and its density, two peaks", fontsize=10)
+    save(fig, "gdf", P)
+    # Figure 2: interval analysis, with the statistical mean and its 95% CI
+    rows = [(name, L["rows"][name], r) for name, r in results.items()]
+    fig, ax = plt.subplots(figsize=(9, 4.6))
+    interval_rows(ax, rows, P, "thermal resistance TR (K/W)")
     n = len(rows)
-    for i, (_, g) in enumerate(table.iterrows()):
-        k = n - 1 - i
-        ax.errorbar(g["mean"] - g.Z0, k - 0.3, xerr=g.ci, fmt="o", ms=3, color=P["bad"],
-                    mfc="white", capsize=2, lw=1, label="mean ± 95% CI" if i == 0 else None)
-    for k in range(5, n, 5):
-        ax.axhline(n - k - 0.5, color=P["std"], lw=0.4, ls=":")
-    ax.set_xlim(-0.17, 0.13)
+    ypos = {0: n - 1, 30: n - 2, 60: n - 3, 90: 0.92}      # 90 deg: between its two states
+    for al in angles:
+        m, _, h = L["statistics"](groups[al])
+        ax.errorbar(m, ypos[al] - 0.3, xerr=h, fmt="o", color=P["bad"], mfc="white", ms=4,
+                    capsize=2, lw=1, label="mean ± 95% CI" if al == 0 else None)
+    ax.text(L["groups"][90].mean() + 0.016, 0.62, "mean of all 40 readings at 90°",
+            fontsize=7, va="center")
     h = ax.get_legend().legend_handles + ax.get_legend_handles_labels()[0]
     ax.legend(handles=h, fontsize=8, frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0),
               ncol=3, handlelength=1.6)
     save(fig, "intervals", P)
-    # Figure 3: the decision
-    fig, ax = plt.subplots(figsize=(7.5, 4))
-    for i, al in enumerate(angles):
-        g = table[table.alpha == al]
-        x = g.Q + (i - 1.5) * 2.5
-        ax.errorbar(x, g.Z0, yerr=[g.Z0 - g.ZL, g.ZU - g.Z0], fmt=marks[i] + "-", color=cols[i],
-                    ms=4, capsize=2, lw=1, label=f"{al}°")
-    ax.set_xticks([40, 60, 80, 100, 120]); ax.set_xlabel("heat input Q (W)")
-    ax.set_ylabel("$Z_0$ and typical data interval (K/W)")
-    ax.legend(title="angle", fontsize=8, title_fontsize=8, frameon=False)
-    tidy(ax); save(fig, "results", P)
