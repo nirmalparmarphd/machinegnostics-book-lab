@@ -32,8 +32,10 @@ for P in (COLOUR, GREY):
     b.set_title("(c) Fidelity of each training month", fontsize=10)
     b.legend(fontsize=8, frameon=False, loc="upper left", ncol=2)
     tidy(b); save(fig, "gdf", P)
-    # Figure 2: forecasts
-    fig, (a, b) = plt.subplots(1, 2, figsize=(10, 3.7), sharey=True)
+    # Figure 2: forecasts; top row the trends, bottom row one month ahead
+    fig, axes = plt.subplots(2, 2, figsize=(10, 7.6))
+    (a, b), (c, d) = axes
+    b.sharey(a); d.sharey(c); b.tick_params(labelleft=False); d.tick_params(labelleft=False)
     ls, gn = L["forecasts"](sales[:24])
     y = sales[:24].copy(); y[15] *= 3
     ls_b, gn_b = L["forecasts"](y)
@@ -49,7 +51,23 @@ for P in (COLOUR, GREY):
                    label="gnostic typical band")
     a.set_ylabel("sales"); a.legend(fontsize=7, frameon=False, loc="upper left")
     b.set_ylim(0, 950)
-    tidy(a, b); save(fig, "forecast", P)
+    for ax, (train, f, title) in zip((c, d), (
+            (sales, L["ahead"], "(c) One month ahead, data as published"),
+            (L["y16"], L["ahead16"], "(d) One month ahead, month 16 entered three times"))):
+        ax.plot(m[:24], train[:24], "o-", color=P["true"], ms=3, lw=0.8)
+        ax.plot(m[24:], sales[24:], "o", color=P["true"], mfc="white", ms=4)
+        ax.plot(m[24:], f[:, 0], "--", color=P["std"], lw=1.5, marker="s", ms=3,
+                label="ARIMA(2,1,0), statsmodels")
+        ax.plot(m[24:], f[:, 1], "-", color=P["gn"], lw=1.8, marker="^", ms=3.5,
+                label="gnostic ARIMA(2,1,0)")
+        ax.plot(m[24:], f[:, 2], ":", color=P["c3"], lw=1.6,
+                label="gnostic trend, refitted monthly")
+        ax.set_title(title, fontsize=10); ax.set_xlabel("month")
+        ax.set_xlim(18.5, 36.5); ax.set_ylim(150, 720)
+    d.text(19, 690, "month 16 (entered three times)\nlies to the left of this view",
+           fontsize=7.5, va="top")
+    c.set_ylabel("sales"); c.legend(fontsize=7.5, frameon=False, loc="upper left")
+    tidy(a, b, c, d); fig.tight_layout(); save(fig, "forecast", P)
 
 # Interval analysis figure: intervals.png
 rows = [("24 months,\nas published", R, band),

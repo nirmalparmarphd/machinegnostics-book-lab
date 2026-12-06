@@ -19,4 +19,5 @@ Part B, one month entered three times (each of the 24 in turn)
 One month ahead, RMSE        ARIMA      ARIMA      trend
                          statsmodels    gnostic    gnostic
   data as published          77.5       70.7       83.2
+  month 16 x3                84.8       77.3       88.3
   one month x3 (mean)        97.9       97.8       88.1

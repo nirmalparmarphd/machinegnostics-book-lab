@@ -177,16 +177,26 @@ def next_month(y):
             np.ravel(trend.predict(np.array([[n + 1]])))[0]]
 
 
-def rolling_rmse(y):
-    """RMSE of the one-month-ahead forecasts of months 25-36."""
+def rolling(y):
+    """One-month-ahead forecasts of months 25-36 (one column per
+    model) and their RMSE against the actual sales."""
     f = np.array([next_month(y[:t]) for t in range(24, 36)])
-    return np.sqrt(np.mean((f - sales[test, None]) ** 2, axis=0))
+    return f, np.sqrt(np.mean((f - sales[test, None]) ** 2, axis=0))
+
+
+def rolling_rmse(y):
+    return rolling(y)[1]
 
 
 print("One month ahead, RMSE        ARIMA      ARIMA      trend")
 print("                         statsmodels    gnostic    gnostic")
-a = rolling_rmse(sales)
+ahead, a = rolling(sales)
 print(f"  data as published     {a[0]:9.1f}  {a[1]:9.1f}  {a[2]:9.1f}")
+y16 = sales.copy()
+y16[15] *= 3                       # month 16 entered three times
+ahead16, a16 = rolling(y16)
+print(f"  month 16 x3           {a16[0]:9.1f}  {a16[1]:9.1f}  "
+      f"{a16[2]:9.1f}")
 b = []
 for m in range(24):                          # the fault in each month
     y = sales.copy()
