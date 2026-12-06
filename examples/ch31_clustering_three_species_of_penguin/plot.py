@@ -1,5 +1,5 @@
-# Draws the figures of Chapter 31: gdf.png, eda.png, intervals.png and
-# results.png (and their _bw versions).
+# Draws the figures of Chapter 31: gdf.png, eda.png, intervals.png,
+# results.png and clusters.png (and their _bw versions).
 import sys, runpy, io, contextlib, numpy as np
 sys.path.insert(0, "..")
 from mgplot import plt, COLOUR, GREY, tidy, save, interval_rows, gdf_panels
@@ -67,3 +67,46 @@ for P in (COLOUR, GREY):
     fig, ax = plt.subplots(figsize=(9, 0.9 + 0.75 * len(rows)))
     interval_rows(ax, rows, P, "flipper length (mm)")
     save(fig, "intervals", P)
+
+# Clusters of both methods: clusters.png
+from scipy.optimize import linear_sum_assignment
+from matplotlib.lines import Line2D
+G, sp_all = L["groups"], L["species"]
+nm = list(dict.fromkeys(sp_all))
+faulty_birds = np.unique(L["rows0"])
+
+
+def to_species(g):
+    """Name each cluster after the species it shares most birds with
+    (one-to-one), so that colours and markers match across panels."""
+    m = np.array([[np.sum((g == c) & (sp_all == n)) for n in nm] for c in range(3)])
+    r, c = linear_sum_assignment(-m)
+    return np.array([dict(zip(r, c))[v] for v in g])
+
+
+for P in (COLOUR, GREY):
+    cols = [P["std"], P["gn"], P["c3"]]; marks = ["o", "s", "^"]
+    fig, axes = plt.subplots(2, 2, figsize=(10, 7.4), sharex=True, sharey=True)
+    for i, data_ in enumerate(("published", "fault")):
+        for j, method in enumerate(("k-means", "gnostic")):
+            ax = axes[i, j]; g = to_species(G[data_, method])
+            for k in range(3):
+                s = g == k
+                ax.plot(X[s, 0], X[s, 2], marks[k], color=cols[k], ms=3.6,
+                        mfc="none" if k == 1 else cols[k], alpha=0.85,
+                        label=f"cluster matched to {nm[k]}")
+            if data_ == "fault":
+                ax.plot(X[faulty_birds, 0], X[faulty_birds, 2], "o", mfc="none",
+                        mec=P["bad"], ms=10, mew=1.4, label="bird with a value typed $\\times 10$")
+            sizes = sorted(np.bincount(G[data_, method], minlength=3).tolist(), reverse=True)
+            name = "k-means" if method == "k-means" else "gnostic k-means"
+            when = "data as published" if data_ == "published" else "ten values typed $\\times 10$"
+            ax.set_title(f"({'abcd'[2 * i + j]}) {name}, {when}\nclusters of {sizes[0]}, {sizes[1]} and {sizes[2]} birds",
+                         fontsize=9.5)
+            tidy(ax)
+    for ax in axes[1]: ax.set_xlabel("bill length (mm), as published")
+    for ax in axes[:, 0]: ax.set_ylabel("flipper length (mm)")
+    h, l = axes[1, 1].get_legend_handles_labels()
+    fig.legend(h, l, fontsize=8, frameon=False, loc="lower center", ncol=4,
+               bbox_to_anchor=(0.5, -0.01))
+    fig.tight_layout(rect=(0, 0.05, 1, 1)); save(fig, "clusters", P)

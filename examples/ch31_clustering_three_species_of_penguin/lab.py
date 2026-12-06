@@ -199,3 +199,21 @@ print(f"{'Part B, ten values x10 (mean of 10)':34s}"
       + "".join(f"{v:9.3f}" for v in faulty.mean(axis=0)))
 print(f"{'       lowest of the 10 runs':34s}"
       + "".join(f"{v:9.3f}" for v in faulty.min(axis=0)))
+
+# %% [markdown]
+# ## 7. The groups in a picture: as published, and one run of the fault
+# The cluster of each bird from both methods, on the data as published
+# and on the first faulty copy (seed 0), with the size of each cluster.
+
+# %%
+Z_clean = StandardScaler().fit_transform(X)
+X_bad0, rows0, cols0 = add_fault(X, 0)
+Z_bad = StandardScaler().fit_transform(X_bad0)
+groups = {("published", "k-means"): kmeans(Z_clean),
+          ("published", "gnostic"): gnostic_kmeans(Z_clean),
+          ("fault", "k-means"): kmeans(Z_bad),
+          ("fault", "gnostic"): gnostic_kmeans(Z_bad)}
+for (data_, method), g in groups.items():
+    sizes = sorted(np.bincount(g, minlength=3).tolist(), reverse=True)
+    print(f"{data_:9s} {method:8s} cluster sizes {sizes}  "
+          f"ARI {adjusted_rand_score(species, g):.3f}")
