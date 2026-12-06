@@ -45,10 +45,11 @@ The scripts fix their random seeds, so with library version 0.0.8 your output sh
 | `ch25_building_magnet_networks` | 25. Building MAGNET networks (lab_moons, lab_wave, lab_encoder; each prints to `output_*.txt`) |
 | `ch26_measurement_the_density_of_the_earth` | 26. Measurement: the density of the Earth (notebook `ch26_cavendish.ipynb`; downloads the data) |
 | `ch27_uncertainty_in_a_pulsating_heat_pipe` | 27. Uncertainty in a pulsating heat pipe (notebook `ch27_heatpipe.ipynb`; downloads the data; under a minute) |
-| `ch28_regression_sixteen_years_of_employment` | 28. Regression: sixteen years of employment (notebook `ch28_longley.ipynb`; downloads the data) |
-| `ch29_classification_three_species_of_iris` | 29. Classification: three species of iris (notebook `ch29_iris.ipynb`; downloads the data) |
-| `ch30_clustering_three_species_of_penguin` | 30. Clustering: three species of penguin (notebook `ch30_penguins.ipynb`; downloads the data; about 2 minutes) |
-| `ch31_forecasting_three_years_of_shampoo_sales` | 31. Forecasting: three years of shampoo sales (notebook `ch31_shampoo.ipynb`; downloads the data; needs `statsmodels`) |
-| `ch32_neural_network_thyroid_function_from_five_blood_tests` | 32. Neural network: thyroid function from five blood tests (notebook `ch32_thyroid.ipynb`; downloads the data; about 6 minutes) |
+| `ch28_dissolution_is_the_new_batch_like_the_reference` | 28. Dissolution: is the new batch like the reference? (notebook `ch28_dissolution.ipynb`; downloads the data; needs `pyreadr`) |
+| `ch29_regression_sixteen_years_of_employment` | 29. Regression: sixteen years of employment (notebook `ch29_longley.ipynb`; downloads the data) |
+| `ch30_classification_three_species_of_iris` | 30. Classification: three species of iris (notebook `ch30_iris.ipynb`; downloads the data) |
+| `ch31_clustering_three_species_of_penguin` | 31. Clustering: three species of penguin (notebook `ch31_penguins.ipynb`; downloads the data; about 2 minutes) |
+| `ch32_forecasting_three_years_of_shampoo_sales` | 32. Forecasting: three years of shampoo sales (notebook `ch32_shampoo.ipynb`; downloads the data; needs `statsmodels`) |
+| `ch33_neural_network_thyroid_function_from_five_blood_tests` | 33. Neural network: thyroid function from five blood tests (notebook `ch33_thyroid.ipynb`; downloads the data; about 6 minutes) |
 
 Part IV (Chapters 19 to 25) uses the deep learning module `machinegnostics.magnet`, which is built on PyTorch; PyTorch is installed with the library. In the book these chapters show the outcome of each script as a plot, drawn by `plot.py`; the printed output is in the output files here. The scripts call `configure(device='cpu', ...)`, the setting the book was run with; the results were checked on CPU, and other devices may differ in the last digits.
