@@ -198,3 +198,52 @@ for i, label in enumerate(("Part A, data as published",
                            "Part B, four TSH x10",
                            "Part B, screened first")):
     print(f"  {label:32s} {mean[2 * i]:.3f}      {mean[2 * i + 1]:.3f}")
+
+# %% [markdown]
+# ## 8. How fast does each network learn?
+# The two losses are on different scales (MSE from 0, infidelity from
+# 1), so both networks are also measured with one yardstick: the mean
+# squared error of their outputs on the training half. Data as
+# published, the same ten splits, a check every 10 epochs.
+
+# %%
+def curves(kind, X_train, y_train, X_test, y_test, every=10):
+    """Own loss per epoch; training MSE, training and test accuracy
+    every `every` epochs."""
+    scale = StandardScaler().fit(X_train)
+    A, B = scale.transform(X_train), scale.transform(X_test)
+    target = np.eye(3)[y_train]
+    model, loss, checks = network(kind), [], []
+    for _ in range(1000 // every):
+        loss += list(model.fit(A, target, epochs=every)["loss"])
+        p = np.asarray(model.predict(A))
+        q = np.asarray(model.predict(B))
+        checks.append([np.mean((p - target) ** 2),
+                       np.mean(p.argmax(axis=1) == y_train),
+                       np.mean(q.argmax(axis=1) == y_test)])
+    return np.array(loss), np.array(checks)
+
+
+runs = {"standard": [], "magnet": []}
+for seed in range(10):
+    X_tr, X_te, y_tr, y_te = train_test_split(
+        X, y, test_size=0.5, stratify=y, random_state=seed)
+    for kind in runs:
+        runs[kind].append(curves(kind, X_tr, y_tr, X_te, y_te))
+loss = {k: np.mean([r[0] for r in v], axis=0)
+        for k, v in runs.items()}
+checks = {k: np.mean([r[1] for r in v], axis=0)
+          for k, v in runs.items()}
+
+print("mean over 10 splits: own loss, then training MSE, training")
+print("accuracy and test accuracy at the same epochs")
+print("epoch   standard (MSE loss)          MAGNET (infidelity loss)")
+for e in (10, 50, 100, 200, 500, 1000):
+    row = ""
+    for k in runs:
+        mse, acc, test = checks[k][e // 10 - 1]
+        row += f"   {loss[k][e - 1]:.3f} {mse:.3f} {acc:.3f} {test:.3f}"
+    print(f"{e:5d}{row}")
+for k in runs:
+    first = 10 * (np.argmax(checks[k][:, 1] >= 0.9) + 1)
+    print(f"{k}: training accuracy first reaches 0.9 at epoch {first}")

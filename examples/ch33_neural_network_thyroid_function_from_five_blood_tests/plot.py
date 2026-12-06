@@ -1,4 +1,5 @@
-# Draws the figures of Chapter 33: gdf.png, ranges.png and results.png
+# Draws the figures of Chapter 33: gdf.png, ranges.png, results.png,
+# training.png and intervals.png
 # (and their _bw versions).
 import sys, runpy, io, contextlib, numpy as np
 sys.path.insert(0, "..")
@@ -67,3 +68,30 @@ for P in (COLOUR, GREY):
     fig, ax = plt.subplots(figsize=(9, 0.9 + 0.75 * len(rows)))
     interval_rows(ax, rows, P, "TSH")
     save(fig, "intervals", P)
+
+# Training curves: training.png
+ep = np.arange(1, 1001); ck = np.arange(10, 1001, 10)
+own = {"standard": L["loss"]["standard"] / L["loss"]["standard"][0],
+       "magnet": (L["loss"]["magnet"] - 1) / (L["loss"]["magnet"][0] - 1)}
+for P in (COLOUR, GREY):
+    sty = {"standard": dict(color=P["std"], ls="--", lw=1.8, label="standard network (MSE loss)"),
+           "magnet": dict(color=P["gn"], ls="-", lw=2.0, label="MAGNET network (infidelity loss)")}
+    fig, axes = plt.subplots(2, 2, figsize=(10, 6.6))
+    a, b, c, d = axes.ravel()
+    for k in ("standard", "magnet"):
+        a.plot(ep, own[k], **sty[k])
+        b.plot(ck, L["checks"][k][:, 0], **sty[k])
+        c.plot(ck, L["checks"][k][:, 1], **sty[k])
+        d.plot(ck, L["checks"][k][:, 2], **sty[k])
+    a.set_title("(a) Each network's own loss, as a share of its start", fontsize=10)
+    a.set_ylabel("loss left (MSE; infidelity above 1)")
+    b.set_title("(b) One yardstick: MSE of the outputs, training half", fontsize=10)
+    b.set_ylabel("mean squared error"); b.set_yscale("log")
+    c.set_title("(c) Training accuracy", fontsize=10); c.set_ylabel("accuracy")
+    d.set_title("(d) Test accuracy", fontsize=10); d.set_ylabel("accuracy")
+    for ax in (c, d):
+        ax.set_ylim(0.4, 1.0); ax.axhline(0.9, color=P["true"], lw=0.6, ls=":")
+    for ax in axes.ravel():
+        ax.set_xlabel("epoch"); tidy(ax)
+    a.legend(fontsize=8, frameon=False, loc="upper right")
+    fig.tight_layout(); save(fig, "training", P)

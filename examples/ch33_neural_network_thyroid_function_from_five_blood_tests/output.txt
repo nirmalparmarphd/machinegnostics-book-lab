@@ -23,3 +23,14 @@ mean test accuracy over 10 splits   standard   MAGNET
   Part A, data as published        0.933      0.937
   Part B, four TSH x10             0.925      0.928
   Part B, screened first           0.935      0.934
+mean over 10 splits: own loss, then training MSE, training
+accuracy and test accuracy at the same epochs
+epoch   standard (MSE loss)          MAGNET (infidelity loss)
+   10   0.266 0.266 0.188 0.195   1.362 0.148 0.751 0.731
+   50   0.235 0.234 0.688 0.669   1.200 0.082 0.879 0.847
+  100   0.205 0.204 0.875 0.857   1.134 0.055 0.921 0.869
+  200   0.165 0.164 0.873 0.856   1.083 0.037 0.954 0.897
+  500   0.098 0.097 0.905 0.891   1.050 0.020 0.972 0.928
+ 1000   0.047 0.047 0.945 0.933   1.022 0.011 0.989 0.935
+standard: training accuracy first reaches 0.9 at epoch 470
+magnet: training accuracy first reaches 0.9 at epoch 80
