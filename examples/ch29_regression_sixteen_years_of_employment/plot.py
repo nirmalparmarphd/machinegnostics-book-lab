@@ -1,4 +1,4 @@
-# Draws the figure of Chapter 29: longley.png (and longley_bw.png).
+# Draws the figures of Chapter 29: longley.png and trend.png (and _bw).
 import sys, runpy, io, contextlib, numpy as np
 sys.path.insert(0, "..")
 from mgplot import plt, COLOUR, GREY, tidy, save, interval_rows, gdf_panels
@@ -62,3 +62,23 @@ for P in (COLOUR, GREY):
     fig, ax = plt.subplots(figsize=(9, 0.9 + 0.75 * len(rows)))
     interval_rows(ax, rows, P, "millions employed")
     save(fig, "intervals", P)
+
+# The fitted trend: trend.png
+F = L["fitted"]; y_typo = L["y_typo"]
+for P in (COLOUR, GREY):
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(10.5, 3.7))
+    for ax, label in ((a, "published"), (b, "typo in 1952"), (c, "typo in 1952")):
+        ax.plot(year, y, "o", color=P["true"], ms=4, mfc="white", label="published value", zorder=3)
+        ax.plot(year, F[label][0], "--", color=P["std"], lw=1.6, marker="s", ms=3, label="least-squares fit")
+        ax.plot(year, F[label][1], "-", color=P["gn"], lw=2, label="gnostic fit")
+        ax.set_xlabel("year"); tidy(ax)
+    b.plot(year[5], y_typo[5], "v", color=P["bad"], ms=8, label="1952 as typed (636.39)", zorder=4)
+    a.set_ylabel("employed (millions)")
+    a.set_title("(a) Data as published", fontsize=10)
+    b.set_title("(b) Typo in 1952: full scale", fontsize=10)
+    c.set_title("(c) Typo in 1952: close up", fontsize=10)
+    lo, hi = y.min() - 2, y.max() + 2
+    a.set_ylim(lo, hi); c.set_ylim(lo, hi)
+    a.legend(fontsize=7.5, frameon=False, loc="upper left")
+    b.legend(fontsize=7.5, frameon=False, loc="center right")
+    fig.tight_layout(); save(fig, "trend", P)

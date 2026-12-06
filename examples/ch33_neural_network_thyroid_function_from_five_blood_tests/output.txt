@@ -34,3 +34,8 @@ epoch   standard (MSE loss)          MAGNET (infidelity loss)
  1000   0.047 0.047 0.945 0.933   1.022 0.011 0.989 0.935
 standard: training accuracy first reaches 0.9 at epoch 470
 magnet: training accuracy first reaches 0.9 at epoch 80
+training accuracy on two tests   standard   MAGNET
+  after   10 epochs               0.619      0.749
+  after   50 epochs               0.786      0.902
+  after  200 epochs               0.823      0.916
+  after 1000 epochs               0.912      0.949

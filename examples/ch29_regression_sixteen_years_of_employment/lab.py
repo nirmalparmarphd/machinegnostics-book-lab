@@ -153,3 +153,21 @@ w = np.ravel(gn.weights)
 others = np.median(np.delete(w, 5))
 print(f"weight of 1952: {w[5]:.4f}   "
       f"median weight of the other years: {others:.4f}")
+
+# %% [markdown]
+# ## 10. The fitted trend: both models trained on all sixteen years
+# Each model turns the six inputs of a year into one number, the
+# employment it expects. Plotted year by year, that is the trend the
+# model has learned; it is compared with the published values.
+
+# %%
+fitted = {}
+for label, target in (("published", y), ("typo in 1952", y_typo)):
+    ls = LinearRegression().fit(X, target)
+    gn = LinearRegressor()
+    gn.fit(X, target)
+    fitted[label] = (ls.predict(X), np.ravel(gn.predict(X)))
+    gap_ls = np.abs(fitted[label][0] - y).max()
+    gap_gn = np.abs(fitted[label][1] - y).max()
+    print(f"{label:13s} largest gap to the published values: "
+          f"least squares {gap_ls:7.3f}   gnostic {gap_gn:.3f}")

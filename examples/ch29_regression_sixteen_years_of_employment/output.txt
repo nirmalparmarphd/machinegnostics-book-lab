@@ -22,3 +22,5 @@ Part A, data as published, prediction error (RMSE, millions)
 Part B, one typo in the training data, error against the published values
   least squares: 164.031   gnostic: 0.634
 weight of 1952: 0.0000   median weight of the other years: 0.0787
+published     largest gap to the published values: least squares   0.455   gnostic 0.480
+typo in 1952  largest gap to the published values: least squares 221.274   gnostic 0.846

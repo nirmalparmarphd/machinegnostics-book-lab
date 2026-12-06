@@ -77,3 +77,33 @@ for P in (COLOUR, GREY):
     fig, ax = plt.subplots(figsize=(9, 0.9 + 0.75 * len(rows)))
     interval_rows(ax, rows, P, "petal length (cm)")
     save(fig, "intervals", P)
+
+# Decision regions on the petal measurements: regions.png
+from matplotlib.colors import ListedColormap
+X_tr0, y_tr0 = L["X_tr"], L["y_tr"]
+bad_rows = np.where(y_tr0 == 1)[0][:2]
+titles = {"logistic": "logistic regression", "screened": "screening, then logistic",
+          "gnostic2": "gnostic classifier"}
+for P in (COLOUR, GREY):
+    tones = ["#FFFFFF", "#D9D9D9", "#A6A6A6"] if P is GREY else ["#FFFFFF", "#CDEBE7", "#F6D5C8"]
+    fig, axes = plt.subplots(2, 3, figsize=(10.5, 6.6), sharex=True, sharey=True)
+    for i, case in enumerate(("clean", "fault")):
+        for j, name in enumerate(("logistic", "screened", "gnostic2")):
+            ax = axes[i, j]; R = L["regions"][case, name]
+            ax.contourf(L["gl"], L["gw"], R, levels=[-0.5, 0.5, 1.5, 2.5], cmap=ListedColormap(tones))
+            ax.contour(L["gl"], L["gw"], R, levels=[0.5, 1.5], colors=P["true"], linewidths=0.8)
+            for c, mk in enumerate(("o", "^", "s")):
+                s = y_tr0 == c
+                ax.plot(X_tr0[s, 2], X_tr0[s, 3], mk, ms=3.2, color=[P["std"], P["gn"], P["bad"]][c],
+                        mfc="none" if c == 0 else None, label=L["species"][c])
+            if case == "fault":
+                ax.plot(X_tr0[bad_rows, 2], X_tr0[bad_rows, 3], "o", mfc="none", mec=P["bad"], ms=10,
+                        mew=1.3, label="entered in mm (shown in cm)")
+            ax.set_title(f"({'abcdef'[3 * i + j]}) {titles[name]}" + ("" if case == "clean" else ", with fault"),
+                         fontsize=9.5)
+            if i == 1: ax.set_xlabel("petal length (cm)")
+            if j == 0: ax.set_ylabel("petal width (cm)")
+            tidy(ax)
+    h, l = axes[1, 0].get_legend_handles_labels()
+    fig.legend(h, l, fontsize=8, frameon=False, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.01))
+    fig.tight_layout(rect=(0, 0.05, 1, 1)); save(fig, "regions", P)

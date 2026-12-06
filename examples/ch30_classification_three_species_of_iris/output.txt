@@ -25,3 +25,7 @@ mean test accuracy over 10 splits
                             logistic screened logist.2 gnostic2
 Part A, data as published      0.963    0.964    0.953    0.951
 Part B, two flowers in mm      0.839    0.963    0.949    0.959
+petal length and width only: test accuracy, split 0
+                 logistic screened gnostic2
+clean               0.960    0.960    0.947
+fault               0.787    0.960    0.827

@@ -1,5 +1,5 @@
 # Draws the figures of Chapter 33: gdf.png, ranges.png, results.png,
-# training.png and intervals.png
+# training.png, regions.png and intervals.png
 # (and their _bw versions).
 import sys, runpy, io, contextlib, numpy as np
 sys.path.insert(0, "..")
@@ -95,3 +95,26 @@ for P in (COLOUR, GREY):
         ax.set_xlabel("epoch"); tidy(ax)
     a.legend(fontsize=8, frameon=False, loc="upper right")
     fig.tight_layout(); save(fig, "training", P)
+
+# Decision regions on T4 and TSH: regions.png
+from matplotlib.colors import ListedColormap
+for P in (COLOUR, GREY):
+    tones = ["#FFFFFF", "#D9D9D9", "#A6A6A6"] if P is GREY else ["#FFFFFF", "#F6D5C8", "#BFE3DE"]
+    fig, axes = plt.subplots(2, 4, figsize=(10.5, 5.6), sharex=True, sharey=True)
+    for i, kind in enumerate(("standard", "magnet")):
+        for j, done in enumerate((10, 50, 200, 1000)):
+            ax = axes[i, j]
+            ax.contourf(L["G4"], L["GT"], L["regions"][kind, done], levels=[-0.5, 0.5, 1.5, 2.5],
+                        cmap=ListedColormap(tones))
+            ax.contour(L["G4"], L["GT"], L["regions"][kind, done], levels=[0.5, 1.5],
+                       colors=P["true"], linewidths=0.8)
+            for c, (mk, nm) in enumerate(zip(("o", "^", "s"), L["names"])):
+                s = L["y"] == c
+                ax.plot(X[s, 1], X[s, 3], mk, ms=3, color=[P["std"], P["bad"], P["gn"]][c],
+                        mfc="none" if c == 0 else None, label=nm)
+            ax.set_yscale("log")
+            if i == 0: ax.set_title(f"after {done} epochs", fontsize=9.5)
+            if i == 1: ax.set_xlabel("T4")
+            if j == 0: ax.set_ylabel(("standard network" if kind == "standard" else "MAGNET network") + "\nTSH (log scale)")
+    axes[0, 0].legend(fontsize=7, frameon=True, framealpha=0.9, loc="upper right", handletextpad=0.2)
+    fig.tight_layout(); save(fig, "regions", P)

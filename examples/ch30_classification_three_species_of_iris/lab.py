@@ -222,3 +222,35 @@ for case, label in (("clean", "Part A, data as published"),
                     ("fault", "Part B, two flowers in mm")):
     row = np.mean(scores[case], axis=0)
     print(f"{label:27s}" + "".join(f"{v:9.3f}" for v in row))
+
+# %% [markdown]
+# ## 8. Decision regions on the two petal measurements
+# For a picture, the three workflows are trained on petal length and
+# petal width only, on the split of step 5, as published and with the
+# fault. Every point of a grid is classified; the regions show where
+# each model draws the borders between the species.
+
+# %%
+X_tr, X_te, y_tr, y_te = train_test_split(
+    X, y, test_size=0.5, stratify=y, random_state=0)
+P_tr, P_te = X_tr[:, 2:4], X_te[:, 2:4]
+gl, gw = np.meshgrid(np.linspace(0.5, 7.5, 200),
+                     np.linspace(-0.2, 2.9, 200))
+grid = np.c_[gl.ravel(), gw.ravel()]
+regions = {}
+print("petal length and width only: test accuracy, split 0")
+print(f"{'':16s}{'logistic':>9s}{'screened':>9s}{'gnostic2':>9s}")
+for case, P_train in (("clean", P_tr),
+                      ("fault", add_fault(X_tr, y_tr)[:, 2:4])):
+    keep = screen(add_fault(X_tr, y_tr) if case == "fault" else X_tr,
+                  y_tr)
+    models = {"logistic": (logistic(), P_train, y_tr),
+              "screened": (logistic(), P_train[keep], y_tr[keep]),
+              "gnostic2": (MulticlassClassifier(degree=2), P_train,
+                           y_tr)}
+    row = []
+    for name, (model, A, b) in models.items():
+        row.append(accuracy(model, A, b, P_te, y_te))
+        regions[case, name] = np.ravel(model.predict(grid)).reshape(
+            gl.shape)
+    print(f"{case:16s}" + "".join(f"{v:9.3f}" for v in row))

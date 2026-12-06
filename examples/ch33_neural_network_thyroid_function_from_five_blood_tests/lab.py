@@ -156,14 +156,14 @@ def screen(X_train, y_train, threshold=0.1):
     return keep
 
 
-def network(kind):
+def network(kind, inputs=5):
     """The standard network of Chapter 25, or its MAGNET twin."""
     if kind == "standard":
-        layers = [Dense(5, 8), ReLU(), Dense(8, 8), ReLU(),
+        layers = [Dense(inputs, 8), ReLU(), Dense(8, 8), ReLU(),
                   Dense(8, 3), Sigmoid()]
         loss = MSE()
     else:
-        layers = [Dense(5, 8), ReLU(), Dense(8, 8), Fi(),
+        layers = [Dense(inputs, 8), ReLU(), Dense(8, 8), Fi(),
                   Dense(8, 3), Fi()]
         loss = InfidelityLoss()
     model = Sequential(layers)
@@ -247,3 +247,34 @@ for e in (10, 50, 100, 200, 500, 1000):
 for k in runs:
     first = 10 * (np.argmax(checks[k][:, 1] >= 0.9) + 1)
     print(f"{k}: training accuracy first reaches 0.9 at epoch {first}")
+
+# %% [markdown]
+# ## 9. Watch a network learn: decision regions on two tests
+# For a picture, both networks are trained on two tests only, T4 and
+# TSH, for all 215 patients. Every point of a grid of (T4, TSH) values
+# is diagnosed after 10, 50, 200 and 1000 epochs: the regions show
+# how the boundary between the diagnoses forms.
+
+# %%
+two = [tests.index("T4"), tests.index("TSH")]
+scale2 = StandardScaler().fit(X[:, two])
+A2, target = scale2.transform(X[:, two]), np.eye(3)[y]
+g4 = np.linspace(X[:, two[0]].min() - 1, X[:, two[0]].max() + 1, 150)
+gt = np.geomspace(X[:, two[1]].min() * 0.8, X[:, two[1]].max() * 1.2,
+                  150)
+G4, GT = np.meshgrid(g4, gt)
+grid = scale2.transform(np.c_[G4.ravel(), GT.ravel()])
+models = {kind: network(kind, inputs=2)
+          for kind in ("standard", "magnet")}
+regions = {}
+print("training accuracy on two tests   standard   MAGNET")
+for done, more in ((10, 10), (50, 40), (200, 150), (1000, 800)):
+    row = []
+    for kind, model in models.items():
+        model.fit(A2, target, epochs=more)      # continue training
+        out = np.asarray(model.predict(grid)).argmax(axis=1)
+        regions[kind, done] = out.reshape(G4.shape)
+        guess = np.asarray(model.predict(A2)).argmax(axis=1)
+        row.append(np.mean(guess == y))
+    print(f"  after {done:4d} epochs               "
+          f"{row[0]:.3f}      {row[1]:.3f}")
