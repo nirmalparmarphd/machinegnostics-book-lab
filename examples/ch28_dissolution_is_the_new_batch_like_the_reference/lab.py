@@ -10,6 +10,7 @@ import os
 import tempfile
 import urllib.request
 import numpy as np
+from scipy import stats
 import pyreadr                     # reads R data files (see step 1)
 from machinegnostics.magcal import (EGDF, ELDF, DataHomogeneity,
                                    IntervalAnalysis)
@@ -161,12 +162,22 @@ print(f"largest shift of f2: means {abs(cases[:, 0]).max():.1f}, "
       f"Z0 {abs(cases[:, 1]).max():.1f}")
 
 # %% [markdown]
-# ## 6. Where do the profiles differ? Interval analysis (Chapter 10)
-# Tolerance and typical data intervals of each batch at each time.
-# A test batch differs from the reference at a time when their
-# typical data intervals do not overlap.
+# ## 6. Do the batches agree at each time? (Chapter 10)
+# Like with like: the 95% confidence interval of each mean beside
+# the tolerance interval of each gnostic centre Z0. Two batches agree
+# at a time when their intervals overlap.
 
 # %%
+def ci(z):
+    """95% confidence interval of the mean."""
+    h = stats.t.ppf(0.975, len(z) - 1) * z.std(ddof=1) / np.sqrt(len(z))
+    return z.mean() - h, z.mean() + h
+
+
+def apart(a, b):
+    return max(a[0], b[0]) > min(a[1], b[1])
+
+
 def intervals(z):
     ia = IntervalAnalysis(verbose=False)
     ia.fit(z)
@@ -175,18 +186,36 @@ def intervals(z):
 
 iv = {(b, k): intervals(x[:, k]) for b, x in batches.items()
       for k in range(4)}
-print("batch     f2    Z0 gap to the reference at 30, 60, 90, 180 min")
+tol = {key: (r["Z0L"], r["Z0U"]) for key, r in iv.items()}
+print("gap of Z0 to the reference at 30, 60, 90 and 180 min")
+print("C: 95% CIs of the means apart, T: tolerance intervals apart")
 for b in tests:
-    gaps = ""
+    row = ""
     for k in range(4):
-        r, t = iv["reference", k], iv[b, k]
-        apart = max(r["ZL"], t["ZL"]) > min(r["ZU"], t["ZU"])
-        gaps += f"{t['Z0'] - r['Z0']:+7.1f}{'*' if apart else ' '}"
-    print(f"{b:9s} {f2(means['reference'], means[b]):4.1f}  {gaps}")
-print("* the typical data intervals do not overlap")
+        c = apart(ci(batches[b][:, k]), ci(batches["reference"][:, k]))
+        g = apart(tol[b, k], tol["reference", k])
+        gap = iv[b, k]["Z0"] - iv["reference", k]["Z0"]
+        row += f"{gap:+7.1f} {'C' if c else '-'}{'T' if g else '-'}"
+    print(f"{b:9s}{row}")
 
 # %% [markdown]
-# ## 7. Which tablets? Fidelity and relevance (Chapter 6)
+# ## 7. The slip at 60 minutes, through both intervals
+
+# %%
+r = intervals(slipped[:, 1])
+c0, c1 = ci(batches["reference"][:, 1]), ci(slipped[:, 1])
+print("reference at 60 min      as published     with the slip")
+print(f"95% CI of the mean       [{c0[0]:.1f}, {c0[1]:.1f}]     "
+      f"[{c1[0]:.1f}, {c1[1]:.1f}]")
+t0 = tol["reference", 1]
+print(f"tolerance interval of Z0 [{t0[0]:.1f}, {t0[1]:.1f}]     "
+      f"[{r['Z0L']:.1f}, {r['Z0U']:.1f}]")
+h0 = homogeneous(batches["reference"][:, 1])
+print(f"homogeneous              {h0}             "
+      f"{homogeneous(slipped[:, 1])}")
+
+# %% [markdown]
+# ## 8. Which tablets? Fidelity and relevance (Chapter 6)
 # f_i and h_i of each tablet of test 1 at each time: a tablet with a
 # low fidelity and the same sign of relevance at several times behaves
 # differently from the rest of its batch.

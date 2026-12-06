@@ -1,5 +1,5 @@
 # Draws the figures of Chapter 28: profiles.png, slip.png, gdf.png,
-# intervals.png and tablets.png (and their _bw versions).
+# intervals.png, agreement.png and tablets.png (and their _bw versions).
 import sys, runpy, io, contextlib, numpy as np
 sys.path.insert(0, "..")
 from mgplot import plt, COLOUR, GREY, tidy, save, interval_rows, gdf_panels
@@ -10,6 +10,9 @@ with contextlib.redirect_stdout(io.StringIO()):
 B, means, cen, f2 = L["batches"], L["means"], L["centres"], L["f2"]
 tests, cases, iv, F, H = L["tests"], L["cases"], L["iv"], L["F"], L["H"]
 slipped, ref_mean, ref_z0 = L["slipped"], L["ref_mean"], L["ref_z0"]
+ci, tol, slip_iv = L["ci"], L["tol"], L["r"]
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 t = np.array([0, 30, 60, 90, 180])
 marks = ["o", "s", "^", "D", "v"]
 styles = ["-", "--", "-.", ":", (0, (5, 1.5, 1, 1.5, 1, 1.5))]
@@ -109,6 +112,41 @@ for P in (COLOUR, GREY):
     top.legend(handles=handles, labels=[h.get_label() for h in handles], fontsize=8.5,
                frameon=False, loc="center", ncol=5, handlelength=1.6)
     save(fig, "intervals", P)
+
+    # Figure: agreement, 95% CI of the mean beside the tolerance interval of Z0
+    fig, axes = plt.subplots(3, 2, figsize=(10, 6.8), gridspec_kw=dict(height_ratios=[0.035, 1, 1]))
+    top = fig.add_subplot(axes[0, 0].get_gridspec()[0, :]); top.axis("off")
+    axes[0, 0].remove(); axes[0, 1].remove(); axes = axes[1:]
+    names = ["reference"] + tests
+    for k, ax in enumerate(axes.flat):
+        rows = [(n, ci(B[n][:, k]), B[n][:, k].mean(), tol[n, k], iv[n, k]["Z0"]) for n in names]
+        if k == 1:
+            rows.append(("reference,\nsimulated slip", ci(slipped[:, 1]), slipped[:, 1].mean(),
+                         (slip_iv["Z0L"], slip_iv["Z0U"]), slip_iv["Z0"]))
+        c0, g0 = rows[0][1], rows[0][3]
+        ax.axvspan(*c0, facecolor="none", edgecolor=P["std"], hatch="////", lw=0, alpha=0.5)
+        ax.axvspan(*g0, color=P["gn"], alpha=0.22, lw=0)
+        for i, (n, c, m, g, z0) in enumerate(rows):
+            y = 7 - i
+            ax.plot(c, [y + 0.17] * 2, color=P["std"], lw=1.4, marker="|", ms=8)
+            ax.plot(m, y + 0.17, "o", color=P["std"], ms=4, mfc="white")
+            ax.plot(g, [y - 0.17] * 2, color=P["gn"], lw=6, solid_capstyle="butt")
+            ax.plot(z0, y - 0.17, "D", color=P["true"], ms=3.5)
+        ax.set_yticks([7 - i for i in range(len(rows))])
+        ax.set_yticklabels([r[0] for r in rows], fontsize=8.5)
+        ax.set_ylim(7.5 - len(rows), 7.5)
+        ax.set_xlabel(f"% released at {L['TIMES'][k][2:]} min")
+        ax.set_title(f"({'abcd'[k]}) {L['TIMES'][k][2:]} minutes", fontsize=10)
+        tidy(ax)
+    handles = [Line2D([], [], color=P["std"], lw=1.4, marker="o", mfc="white", ms=4,
+                      label="mean and its 95% confidence interval"),
+               Line2D([], [], color=P["gn"], lw=6, label="tolerance interval of $Z_0$"),
+               Line2D([], [], color=P["true"], marker="D", ls="", ms=4, label="centre $Z_0$"),
+               Patch(facecolor="none", edgecolor=P["std"], hatch="////", label="reference CI"),
+               Patch(color=P["gn"], alpha=0.22, label="reference tolerance")]
+    top.legend(handles=handles, fontsize=8, frameon=False, loc="center", ncol=5, handlelength=1.8,
+               columnspacing=1.1)
+    save(fig, "agreement", P)
 
     # Figure 5: which tablets
     fig, (a, b) = plt.subplots(1, 2, figsize=(10, 4.2))

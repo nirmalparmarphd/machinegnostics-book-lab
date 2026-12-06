@@ -24,14 +24,18 @@ lowest fidelity at 60 min: tablet 5 (5.36), f_i 0.083, h_i -0.917
 verdict changes: f2 from means 183 (38%), f2 from Z0 20 (4%)
 median shift of f2: means 2.0, Z0 0.2
 largest shift of f2: means 6.7, Z0 1.6
-batch     f2    Z0 gap to the reference at 30, 60, 90, 180 min
-test 1    60.0     +4.0*   +3.8*   +4.9*   +1.9 
-test 2    51.1    +14.5*   +3.1    +5.7*   +7.2*
-test 3    51.2     -9.6*   -9.2*  -12.7*   -7.5*
-test 4    50.1    -20.3*   +0.0    +0.0    +0.0 
-test 5    48.1     +8.4*  +19.0*   +6.8*   +2.3 
-* the typical data intervals do not overlap
-tablet   f_i at 30, 60, 90, 180 min   h_i at 30, 60, 90, 180 min
+gap of Z0 to the reference at 30, 60, 90 and 180 min
+C: 95% CIs of the means apart, T: tolerance intervals apart
+test 1      +4.0 CT   +3.8 CT   +4.9 CT   +1.9 -T
+test 2     +14.5 CT   +3.1 CT   +5.7 CT   +7.2 CT
+test 3      -9.6 CT   -9.2 CT  -12.7 CT   -7.5 CT
+test 4     -20.3 CT   +0.0 --   +0.0 --   +0.0 --
+test 5      +8.4 CT  +19.0 CT   +6.8 CT   +2.3 CT
+reference at 60 min      as published     with the slip
+95% CI of the mean       [57.7, 61.3]     [45.4, 65.6]
+tolerance interval of Z0 [59.0, 60.7]     [59.7, 60.6]
+homogeneous              True             False
+tablet   f_i at 30, 60, 90, 180 min   h_i at the same times
    1    0.72 0.52 0.69 0.48       -0.09 -0.58 -0.13 +0.78
    2    0.56 0.40 0.69 0.75       -0.66 -0.79 -0.29 -0.16
    3    0.72 0.59 0.69 0.68       -0.13 -0.10 -0.16 -0.44
