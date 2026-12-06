@@ -51,32 +51,36 @@ for a, z in groups.items():
 # %% [markdown]
 # ## 3. The gnostic lens: centre, homogeneity, fidelity, peaks
 # EGDF centre Z0 and scale S (Chapter 8), homogeneity (Chapter 9),
-# the fidelity f_i of each reading, and the peaks of the ELDF density.
+# the fidelity f_i and relevance h_i of each reading (Chapter 6),
+# and the peaks of the ELDF density.
 
 # %%
 def gnostic_look(z):
-    """EGDF and ELDF of one group: Z0, S, homogeneity, fidelity of
-    each reading (in reading order), peaks of the ELDF density."""
+    """EGDF and ELDF of one group: Z0, S, homogeneity, fidelity and
+    relevance of each reading (in reading order), ELDF peaks."""
     egdf = EGDF(verbose=False, flush=False)     # flush=False keeps fi
     egdf.fit(z)
     homog = DataHomogeneity(gdf=egdf, verbose=False).fit(plot=False)
     f_i = np.empty(len(z))
+    h_i = np.empty(len(z))
     f_i[np.argsort(z)] = egdf.fi.mean(axis=0)
+    h_i[np.argsort(z)] = egdf.hi.mean(axis=1)
     eldf = ELDF(verbose=False, flush=False)
     eldf.fit(z)
     x, d = eldf.di_points_n, eldf.results()["pdf_points"]
     peaks = [x[k] for k in range(1, len(d) - 1)
              if d[k] > d[k - 1] and d[k] >= d[k + 1]]
-    return egdf, eldf, homog, f_i, peaks
+    return egdf, eldf, homog, f_i, h_i, peaks
 
 
 looks = {a: gnostic_look(z) for a, z in groups.items()}
-print("angle   Z0      S   homogeneous  lowest f_i    ELDF peaks")
-for a, (egdf, eldf, homog, f_i, peaks) in looks.items():
+print("angle   Z0     S   homogeneous  lowest f_i (z, h_i)  ELDF peaks")
+for a, (egdf, eldf, homog, f_i, h_i, peaks) in looks.items():
     z0, S = egdf.results()["z0"], egdf.params["S_global"]
-    low = f"{f_i.min():.2f} ({groups[a][f_i.argmin()]:.2f})"
-    print(f"{a:4d}  {z0:.3f}  {S:.2f}  {str(homog):11s}  {low}"
-          f"   {', '.join(f'{p:.3f}' for p in peaks)}")
+    k = f_i.argmin()
+    low = f"{f_i[k]:.2f} ({groups[a][k]:.2f}, {h_i[k]:+.2f})"
+    print(f"{a:4d}  {z0:.3f} {S:.2f}  {str(homog):11s}  {low:20s}"
+          f" {', '.join(f'{p:.3f}' for p in peaks)}")
 
 # %% [markdown]
 # ## 4. Two states at 90 degrees
@@ -84,7 +88,7 @@ for a, (egdf, eldf, homog, f_i, peaks) in looks.items():
 # readings at the valley of the density between them.
 
 # %%
-egdf90, eldf90, _, _, peaks90 = looks[90]
+egdf90, eldf90, _, _, _, peaks90 = looks[90]
 x, d = eldf90.di_points_n, eldf90.results()["pdf_points"]
 between = (x > peaks90[0]) & (x < peaks90[1])
 valley = x[between][np.argmin(d[between])]

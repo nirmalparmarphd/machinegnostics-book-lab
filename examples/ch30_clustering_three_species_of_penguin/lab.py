@@ -131,15 +131,19 @@ def add_fault(X, seed):
 
 
 def fidelity(z):
-    """Estimating fidelity f_i of each reading, in reading order."""
+    """Estimating fidelity f_i and relevance h_i of each reading,
+    in reading order: how well it agrees, and on which side."""
     egdf = gnostic_look(z)[0]
-    f_i = np.empty(len(z))
+    f_i, h_i = np.empty(len(z)), np.empty(len(z))
     f_i[np.argsort(z)] = egdf.fi.mean(axis=0)
-    return f_i
+    h_i[np.argsort(z)] = egdf.hi.mean(axis=1)
+    return f_i, h_i
 
 
 X_bad, rows, cols = add_fault(X, seed=0)
-F = np.column_stack([fidelity(X_bad[:, k]) for k in range(3)])
+FH = [fidelity(X_bad[:, k]) for k in range(3)]
+F = np.column_stack([f for f, h in FH])
+H = np.column_stack([h for f, h in FH])
 bad = np.zeros_like(F, dtype=bool)
 bad[rows, cols] = True
 for k in range(3):
@@ -148,6 +152,7 @@ for k in range(3):
           f"  z0 {z0:6.1f}  homogeneous {homog}")
 print(f"fidelity of the ten faulty values: max {F[bad].max():.3f}; "
       f"median of the other values {np.median(F[~bad]):.3f}")
+print(f"relevance of the ten faulty values: min {H[bad].min():+.3f}")
 print(f"values with fidelity below 0.1: {np.sum(F < 0.1)}, "
       f"all of them faulty: {np.all(bad[F < 0.1])}")
 

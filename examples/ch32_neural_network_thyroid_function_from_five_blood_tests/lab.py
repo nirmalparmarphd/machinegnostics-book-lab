@@ -45,6 +45,13 @@ def gnostic_look(z):
     return egdf, z0, S, homog, f_i
 
 
+def relevance(egdf, z):
+    """Estimating relevance h_i of each reading: its side and pull."""
+    h_i = np.empty(len(z))
+    h_i[np.argsort(z)] = egdf.hi.mean(axis=1)
+    return h_i
+
+
 print(f"{'test':11s} {'mean':>7s} {'z0':>7s} {'S':>6s}  homogeneous")
 for k, name in enumerate(tests):
     _, z0, S, homog, _ = gnostic_look(X[:, k])
@@ -116,10 +123,12 @@ report("gnostic", ia_tsh["LSB"], ia_tsh["USB"])
 rows = np.random.default_rng(0).choice(150, 4, replace=False)
 tsh_bad = tsh.copy()
 tsh_bad[rows] *= 10
-_, _, _, homog, f_i = gnostic_look(tsh_bad)
+egdf_bad, _, _, homog, f_i = gnostic_look(tsh_bad)
 flagged = f_i < 0.1
 print(f"TSH with fault: homogeneous {homog}; flagged {flagged.sum()} "
       f"results, the four faulty among them: {flagged[rows].all()}")
+print(f"relevance of the flagged results: "
+      f"{relevance(egdf_bad, tsh_bad)[flagged].round(3)}")
 print("TSH reference range, with the fault")
 report("statistical", *statistical_range(tsh_bad))
 ia_bad = intervals(tsh_bad[~flagged])

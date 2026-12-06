@@ -18,6 +18,7 @@ bill_length_mm     with fault: mean   47.3  z0   44.0  homogeneous False
 bill_depth_mm      with fault: mean   18.2  z0   17.5  homogeneous False
 flipper_length_mm  with fault: mean  227.3  z0  200.5  homogeneous False
 fidelity of the ten faulty values: max 0.005; median of the other values 0.686
+relevance of the ten faulty values: min +0.975
 values with fidelity below 0.1: 10, all of them faulty: True
 ARI                                 k-means  gnostic
 Part A, data as published             0.922    0.922

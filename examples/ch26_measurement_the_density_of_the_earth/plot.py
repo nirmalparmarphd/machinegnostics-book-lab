@@ -19,17 +19,23 @@ for P in (COLOUR, GREY):
     axes[0].set_title("(a) Global: EGDF and its density", fontsize=10)
     axes[1].set_title("(b) Local: ELDF and its density", fontsize=10)
     save(fig, "gdf", P)
-    # Figure 2: fidelity of each reading
-    fig, (a, b) = plt.subplots(1, 2, figsize=(10, 3.2), sharey=True)
-    for ax, f, title, k in ((a, L["f_i"], "(a) As published: reading 3 (4.88) lowest", 2),
-                            (b, L["f_bad"], "(b) With the fault: reading 11 (55.7)", 10)):
+    # Figure 2: fidelity and relevance of each reading
+    fig, ((a, b), (c, d)) = plt.subplots(2, 2, figsize=(10, 5.6), sharex=True)
+    for col, f, h, title, k in ((0, L["f_i"], L["h_i"], "(a) As published: reading 3 (4.88)", 2),
+                                (1, L["f_bad"], L["h_bad"], "(b) With the fault: reading 11 (55.7)", 10)):
         idx = np.arange(1, len(f) + 1)
-        ax.bar(idx, f, color=[P["bad"] if i == k else P["gn"] for i in range(len(f))])
-        ax.axhline(0.1, color=P["true"], ls="--", lw=1)
-        ax.set_xlabel("reading"); ax.set_title(title, fontsize=10)
-        ax.set_xticks([1, 5, 10, 15, 20, 25, 29])
-    a.set_ylabel("estimating fidelity $f_i$"); a.set_ylim(0, 1)
-    tidy(a, b); save(fig, "fidelity", P)
+        cols = [P["bad"] if i == k else P["gn"] for i in range(len(f))]
+        top, bot = (a, c) if col == 0 else (b, d)
+        top.bar(idx, f, color=cols)
+        top.axhline(0.1, color=P["true"], ls="--", lw=1)
+        top.set_title(title, fontsize=10); top.set_ylim(0, 1)
+        bot.bar(idx, h, color=cols)
+        bot.axhline(0, color=P["true"], lw=0.8)
+        bot.set_ylim(-1, 1); bot.set_xlabel("reading")
+        bot.set_xticks([1, 5, 10, 15, 20, 25, 29])
+    a.set_ylabel("fidelity $f_i$"); c.set_ylabel("relevance $h_i$")
+    b.set_yticklabels([]); d.set_yticklabels([])
+    tidy(a, b, c, d); save(fig, "fidelity", P)
     # Figure 3: statistical and gnostic intervals, three versions
     fig, ax = plt.subplots(figsize=(9, 3.9))
     lo, hi = 4.7, 6.1

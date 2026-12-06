@@ -88,6 +88,13 @@ def fidelity(egdf, z):
     return f_i
 
 
+def relevance(egdf, z):
+    """Estimating relevance h_i of each reading: its side and pull."""
+    h_i = np.empty(len(z))
+    h_i[np.argsort(z)] = egdf.hi.mean(axis=1)
+    return h_i
+
+
 for s, name in enumerate(species):
     tests = [gnostic_look(X[y == s, k])[3] for k in range(4)]
     print(f"{name:16s} homogeneous: {tests}")
@@ -110,10 +117,12 @@ for s, name in enumerate(species):
           f"{span(r, 'ZL', 'ZU')}  {span(r, 'LSB', 'USB')}")
 
 z = X[y == 2, 0]                              # virginica sepal length
-f_i = fidelity(gnostic_look(z)[0], z)
+egdf = gnostic_look(z)[0]
+f_i, h_i = fidelity(egdf, z), relevance(egdf, z)
 k = np.argmin(f_i)
 print(f"virginica sepal length: lowest fidelity {f_i[k]:.3f} for "
       f"flower {np.where(y == 2)[0][k] + 1} ({z[k]} cm)")
+print(f"its relevance {h_i[k]:+.3f}")
 
 # %% [markdown]
 # ## 5. A simulated fault: two flowers measured in millimetres
@@ -138,6 +147,8 @@ print(f"versicolor petal length with fault: mean {z.mean():.2f}  "
 print(f"two lowest fidelities {np.sort(f_i)[:2].round(3)}, "
       f"median {np.median(f_i):.3f}")
 low = f_i < 0.1                               # the flagged flowers
+print(f"relevance of the flagged flowers "
+      f"{relevance(egdf, z)[low].round(3)}")
 r = intervals(z[~low])                        # the other flowers
 member = (z[low] >= r["LSB"]) & (z[low] <= r["USB"])
 print(f"other versicolor {r['Z0']:6.2f}  {span(r, 'Z0L', 'Z0U')}  "

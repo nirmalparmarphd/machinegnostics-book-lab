@@ -1,12 +1,14 @@
 36 months; first year mean 196.5  third year mean 478.6
 R: mean 1.043  z0 1.013  S 0.903  homogeneous True
 lowest fidelity: month 11 (R 1.79, f_i 0.091); median of the others 0.580
+its relevance h_i +0.955
 EGDF: Z0 1.013  S 0.903
 ELDF: Z0 0.993  S 0.904
 R centre 0.993  tolerance [0.981, 1.004]
 typical [0.817, 1.263]  sample bounds [0.641, 1.815]
 R with fault: mean 1.145  z0 1.029  homogeneous False
 lowest fidelity: month 16 (R 3.54, f_i 0.042); median of the others 0.675
+its relevance h_i +0.958
 other 23 months: centre 0.990  tolerance [0.976, 0.999]
 typical [0.841, 1.268]  sample bounds [0.627, 1.769]
 Part A, data as published, forecast error (RMSE)

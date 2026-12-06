@@ -85,12 +85,15 @@ y_typo = y.copy()
 y_typo[5] = y[5] * 10          # 1952: 63.639 entered as 636.39
 egdf, z0, S, homog = gnostic_look(y_typo)
 f_i = np.empty(len(y_typo))
+h_i = np.empty(len(y_typo))
 f_i[np.argsort(y_typo)] = egdf.fi.mean(axis=0)   # fidelity per year
+h_i[np.argsort(y_typo)] = egdf.hi.mean(axis=1)   # relevance: side
 print(f"Employed with typo: mean {y_typo.mean():.2f}  z0 {z0:.2f}  "
       f"homogeneous {homog}")
 print(f"lowest fidelity: {data['Year'][np.argmin(f_i)]} "
       f"(f_i {f_i.min():.3f}; median of the others "
       f"{np.median(np.delete(f_i, np.argmin(f_i))):.3f})")
+print(f"its relevance h_i {h_i[np.argmin(f_i)]:+.3f}")
 rest = intervals(np.delete(y_typo, np.argmin(f_i)))   # the other 15
 flagged = y_typo[np.argmin(f_i)]
 member = rest["LSB"] <= flagged <= rest["USB"]

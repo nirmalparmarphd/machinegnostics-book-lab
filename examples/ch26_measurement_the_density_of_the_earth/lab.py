@@ -50,30 +50,36 @@ print(f"95% range for a single reading        {show(*pi)}  "
 # %% [markdown]
 # ## 3. The gnostic view: centre, scale, homogeneity and fidelity
 # The global EGDF and the local ELDF (Chapter 8), the homogeneity test
-# (Chapter 9) and the estimating fidelity of each reading.
+# (Chapter 9), and the estimating fidelity f_i and relevance h_i of
+# each reading (Chapter 6): how well it agrees, and on which side.
 
 # %%
 def gnostic_look(z):
-    """Fit an EGDF; return it, its homogeneity and the fidelity of
-    each reading, in reading order."""
+    """Fit an EGDF; return it, its homogeneity, and the fidelity f_i
+    and relevance h_i of each reading, in reading order."""
     egdf = EGDF(verbose=False, flush=False)       # flush=False keeps fi
     egdf.fit(z)
     test = DataHomogeneity(gdf=egdf, verbose=False)
     test.fit(plot=False)
     f_i = np.empty(len(z))
-    f_i[np.argsort(z)] = egdf.fi.mean(axis=0)
-    return egdf, test.results()["is_homogeneous"], f_i
+    h_i = np.empty(len(z))
+    f_i[np.argsort(z)] = egdf.fi.mean(axis=0)   # mean over the sample
+    h_i[np.argsort(z)] = egdf.hi.mean(axis=1)   # sign: side of reading
+    return egdf, test.results()["is_homogeneous"], f_i, h_i
 
 
-egdf, homog, f_i = gnostic_look(D)
+egdf, homog, f_i, h_i = gnostic_look(D)
 eldf = ELDF(verbose=False, flush=False)
 eldf.fit(D)
 print(f"EGDF: Z0 {egdf.results()['z0']:.3f}  "
       f"S {egdf.params['S_global']:.3f}  homogeneous {homog}")
 print(f"ELDF: Z0 {eldf.results()['z0']:.3f}")
 k = np.argmin(f_i)
-print(f"lowest fidelity {f_i[k]:.3f}: reading {k + 1} ({D[k]}); "
-      f"median of the others {np.median(np.delete(f_i, k)):.3f}")
+print(f"lowest fidelity {f_i[k]:.3f}: reading {k + 1} ({D[k]}), "
+      f"relevance {h_i[k]:+.3f}")
+print(f"median of the others: fidelity "
+      f"{np.median(np.delete(f_i, k)):.3f}, |relevance| "
+      f"{np.median(np.abs(np.delete(h_i, k))):.3f}")
 
 # %% [markdown]
 # ## 4. The gnostic intervals (Chapter 10)
@@ -116,10 +122,11 @@ D_bad[10] = D[10] * 10                 # reading 11: 5.57 typed as 55.7
 m3, _, ci3, pi3 = statistics(D_bad)
 print(f"statistics: mean {m3:.3f}  confidence interval {show(*ci3)}  "
       f"range for a reading {show(*pi3)}")
-egdf_bad, homog_bad, f_bad = gnostic_look(D_bad)
+egdf_bad, homog_bad, f_bad, h_bad = gnostic_look(D_bad)
 flagged = np.where(f_bad < 0.1)[0]
 print(f"gnostic: homogeneous {homog_bad}; fidelity below 0.1 for "
       f"reading(s) {flagged + 1}: {D_bad[flagged]}")
+print(f"relevance of the flagged reading(s): {h_bad[flagged].round(3)}")
 g3 = intervals(np.delete(D_bad, flagged))
 print(f"intervals of the other {len(D) - len(flagged)} readings: Z0 "
       f"{g3['Z0']:.3f}  tolerance {show(g3['Z0L'], g3['Z0U'])}  "

@@ -13,6 +13,7 @@ centre Z0 66.75   tolerance interval [65.11, 67.65]
 typical data interval [63.75, 69.12]   sample bounds [59.91, 70.81]
 Employed with typo: mean 101.11  z0 65.93  homogeneous False
 lowest fidelity: 1952 (f_i 0.062; median of the others 0.675)
+its relevance h_i +0.938
 other 15 years: centre Z0 67.21   tolerance interval [66.16, 67.84]
 typical data interval [63.39, 68.99]   sample bounds [59.91, 70.81]
 636.39 a member: False

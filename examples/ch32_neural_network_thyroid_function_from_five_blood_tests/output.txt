@@ -14,6 +14,7 @@ TSH reference range, data as published
   statistical  [ 0.32,  2.31]  healthy inside 146/150, hypo above 24/30
   gnostic      [ 0.21,  3.79]  healthy inside 150/150, hypo above 24/30
 TSH with fault: homogeneous False; flagged 5 results, the four faulty among them: True
+relevance of the flagged results: [0.939 0.953 0.98  0.993 0.967]
 TSH reference range, with the fault
   statistical  [-2.14,  5.35]  healthy inside 150/150, hypo above 22/30
   gnostic      [ 0.24,  2.86]  healthy inside 149/150, hypo above 24/30

@@ -55,6 +55,13 @@ def gnostic_look(z):
     return egdf, z0, S, homog, f_i
 
 
+def relevance(egdf, z):
+    """Estimating relevance h_i of each reading: its side and pull."""
+    h_i = np.empty(len(z))
+    h_i[np.argsort(z)] = egdf.hi.mean(axis=1)
+    return h_i
+
+
 trend = gnostic_trend(sales[train])
 R = sales[train] / np.ravel(trend.predict(month[train]))
 egdf_R, z0, S, homog, f_i = gnostic_look(R)
@@ -64,6 +71,7 @@ k = np.argmin(f_i)
 print(f"lowest fidelity: month {k + 1} (R {R[k]:.2f}, "
       f"f_i {f_i[k]:.3f}); median of the others "
       f"{np.median(np.delete(f_i, k)):.3f}")
+print(f"its relevance h_i {relevance(egdf_R, R)[k]:+.3f}")
 
 # %% [markdown]
 # ## 3. The distribution functions of R (Chapter 8)
@@ -96,13 +104,14 @@ print(f"typical [{band['ZL']:.3f}, {band['ZU']:.3f}]  "
 faulty = sales[train].copy()
 faulty[15] *= 3
 R_bad = faulty / np.ravel(gnostic_trend(faulty).predict(month[train]))
-_, z0_b, _, homog_b, f_b = gnostic_look(R_bad)
+egdf_b, z0_b, _, homog_b, f_b = gnostic_look(R_bad)
 k = np.argmin(f_b)
 print(f"R with fault: mean {R_bad.mean():.3f}  z0 {z0_b:.3f}  "
       f"homogeneous {homog_b}")
 print(f"lowest fidelity: month {k + 1} (R {R_bad[k]:.2f}, "
       f"f_i {f_b[k]:.3f}); median of the others "
       f"{np.median(np.delete(f_b, k)):.3f}")
+print(f"its relevance h_i {relevance(egdf_b, R_bad)[k]:+.3f}")
 rest = IntervalAnalysis(verbose=False)
 rest.fit(np.delete(R_bad, k))                 # the other 23 months
 rest = rest.results()
