@@ -17,11 +17,11 @@ for P in (COLOUR, GREY):
     gdf_panels((a, b), [(G, "EGDF"), (E, "ELDF")], P, "flipper length (mm)")
     for ax in (a, b):
         for k, n in enumerate(names):
-            ax.plot(flipper[sp == n], np.full((sp == n).sum(), -0.018 - 0.025 * k), "|",
-                    color=cols[k], ms=3)
+            ax.plot(flipper[sp == n], np.full((sp == n).sum(), -0.018 - 0.025 * k), marks[k],
+                    color=cols[k], ms=2.5, mfc="none" if k == 1 else cols[k], mew=0.6)
     from matplotlib.lines import Line2D
-    b.legend(handles=b.get_legend().legend_handles + [Line2D([], [], color=cols[k], marker="|",
-             ls="", ms=7, label=n) for k, n in enumerate(names)], fontsize=7, frameon=False,
+    b.legend(handles=b.get_legend().legend_handles + [Line2D([], [], color=cols[k], marker=marks[k],
+             ls="", ms=4, mfc="none" if k == 1 else cols[k], label=n) for k, n in enumerate(names)], fontsize=7, frameon=False,
              loc="upper left")
     a.set_title("(a) EGDF (automatic $S$) and its density", fontsize=10)
     b.set_title("(b) ELDF ($S = 0.5$) and its density", fontsize=10)

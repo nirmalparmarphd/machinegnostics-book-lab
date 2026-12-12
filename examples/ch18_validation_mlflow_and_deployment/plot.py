@@ -18,7 +18,8 @@ for P in (COLOUR, GREY):
     a.set_ylim(0.8, 0.96); a.set_xlabel("degree of the logistic model (one MLflow run each)")
     a.set_ylabel("test accuracy"); a.set_title("(a) The four logged runs", fontsize=10)
     z = np.asarray(lab.m.predict(G)).reshape(gx.shape)
-    b.contourf(gx, gy, z, levels=[-0.5, 0.5, 1.5], colors=[P["gn"], P["std"]], alpha=0.12)
+    b.contourf(gx, gy, z, levels=[-0.5, 0.5, 1.5], colors=[P["gn"], P["std"]],
+               alpha=0.12 if P is COLOUR else 0.3)
     b.contour(gx, gy, z, levels=[0.5], colors=P["gn"], linewidths=2)
     for c, mk in ((0, "o"), (1, "s")):
         k = lab.yte == c
