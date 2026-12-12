@@ -25,5 +25,5 @@ for P in (COLOUR, GREY):
                    label="spiked reading (class 0)")
         ax.set_xlim(-5, 12); ax.set_ylim(-9, 9)
         ax.set_xlabel("feature 1"); ax.set_ylabel("feature 2"); ax.set_title(ttl, fontsize=10)
-        ax.legend(fontsize=7.5, frameon=False, loc="upper left")
+        ax.legend(fontsize=7.5, frameon=False, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.3))
     tidy(a, b); save(fig, "boundaries", P)

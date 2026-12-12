@@ -16,5 +16,7 @@ for P in (COLOUR, GREY):
         ax.scatter(lab.x[lab.bad], lab.y[lab.bad], s=40, facecolor="none", edgecolor=P["bad"],
                    lw=1.6, zorder=4, label="spiked reading")
         ax.set_title(name.capitalize(), fontsize=10); ax.set_xlabel("x")
-    axes[0].set_ylabel("y"); axes[0].legend(fontsize=7.5, frameon=False, loc="lower left")
+    axes[0].set_ylabel("y")
+    fig.legend(*axes[0].get_legend_handles_labels(), fontsize=7.5, frameon=False, ncol=4,
+               loc="upper center", bbox_to_anchor=(0.5, 0.0))
     tidy(*axes); save(fig, "trees", P)

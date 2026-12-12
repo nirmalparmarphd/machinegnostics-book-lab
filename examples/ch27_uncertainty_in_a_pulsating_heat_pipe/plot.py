@@ -13,7 +13,7 @@ rng = np.random.default_rng(0)
 for P in (COLOUR, GREY):
     # Figure 1: the readings of each angle, and the distribution functions at 90 degrees
     fig = plt.figure(figsize=(10, 6.6))
-    gs = fig.add_gridspec(2, 2, hspace=0.5, wspace=0.42, height_ratios=[1, 1.15])
+    gs = fig.add_gridspec(2, 2, hspace=0.75, wspace=0.6, height_ratios=[1, 1.15])
     a = fig.add_subplot(gs[0, :]); b = fig.add_subplot(gs[1, 0]); c = fig.add_subplot(gs[1, 1])
     for i, al in enumerate(angles):
         z = groups[al]

@@ -13,13 +13,68 @@ def tidy(*axes):
         ax.spines[["top", "right"]].set_visible(False)
 
 
+PRINT_W, MIN_FS, LEG_FS = 7.0, 9.0, 8.5   # inches, points: at the text width, text prints near 6 pt
+
+
+def _wrap_title(ax, t, renderer):
+    """Split a panel title that is wider than its panel into two lines."""
+    s = t.get_text()
+    if "\n" in s or " " not in s or t.get_window_extent(renderer).width <= ax.get_window_extent(renderer).width * 1.02:
+        return
+    words, best = s.split(" "), None
+    for i in range(1, len(words)):
+        a, b = " ".join(words[:i]), " ".join(words[i:])
+        if best is None or max(len(a), len(b)) < max(len(best[0]), len(best[1])):
+            best = (a, b)
+    t.set_text(best[0] + "\n" + best[1])
+
+
+def print_size(fig):
+    """Draw the figure near its printed size: at most PRINT_W wide, with no text
+    smaller than MIN_FS (legends LEG_FS); markers shrink with the figure so they keep
+    their look; long panel titles wrap; a figure-wide legend wraps into more rows when it is wider than the figure.
+    Returns True when the figure has twin axes (a second y axis), which need more
+    room between panels so the right-hand label does not run into the next panel."""
+    from matplotlib.text import Text
+    from matplotlib.lines import Line2D
+    from matplotlib.collections import PathCollection
+    w, h = fig.get_size_inches()
+    k = min(1.0, PRINT_W / w)
+    fig.set_size_inches(w * k, h * k)
+    legend_texts = {id(t) for lg in fig.legends + [a.get_legend() for a in fig.axes if a.get_legend()]
+                    for t in lg.get_texts()}
+    for t in fig.findobj(Text):
+        if t.get_text():
+            t.set_fontsize(max(t.get_fontsize(), LEG_FS if id(t) in legend_texts else MIN_FS))
+    for ln in fig.findobj(Line2D):
+        ln.set_markersize(ln.get_markersize() * max(k, 0.75))
+    for c in fig.findobj(PathCollection):
+        c.set_sizes(c.get_sizes() * max(k, 0.75) ** 2)
+    boxes = [tuple(round(v, 3) for v in a.get_position().bounds) for a in fig.axes]
+    twin = len(boxes) != len(set(boxes))
+    fig.tight_layout()
+    r = fig.canvas.get_renderer()
+    for ax in fig.axes:
+        for t in (ax.title, ax._left_title, ax._right_title):
+            if t.get_text():
+                _wrap_title(ax, t, r)
+    for lg in fig.legends:
+        while lg.get_window_extent(r).width > fig.bbox.width * 0.98 and lg._ncols > 1:
+            lg.set_ncols(lg._ncols - 1)
+    return twin
+
+
 def save(fig, name, pal):
     if pal["suffix"] == "_bw":           # thicker lines read better in greyscale print
         for ax in fig.axes:
             for line in ax.get_lines():
                 line.set_linewidth(max(1.0, 1.35 * line.get_linewidth()))
+    twin = print_size(fig)
     fig.tight_layout()
-    fig.savefig(f"{name}{pal['suffix']}.png", dpi=300)
+    if twin:                              # room for the right-hand axis label of each panel
+        for gs in {ax.get_gridspec() for ax in fig.axes if ax.get_gridspec() is not None}:
+            gs.update(wspace=(gs.wspace if gs.wspace is not None else fig.subplotpars.wspace) + 0.3)
+    fig.savefig(f"{name}{pal['suffix']}.png", dpi=300, bbox_inches="tight", pad_inches=0.04)
     plt.close(fig)
 
 

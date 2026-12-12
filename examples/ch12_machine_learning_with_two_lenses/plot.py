@@ -4,6 +4,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from machinegnostics.models import LinearRegressor
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from mgplot import print_size
 
 np.random.seed(42)
 X = np.linspace(0, 2, 10).reshape(-1, 1)
@@ -44,6 +47,7 @@ def draw(path, teal, red, grey):
     b.set_title("(b) Weights iteration by iteration", fontsize=10)
     for ax in (a, b):
         ax.spines[["top", "right"]].set_visible(False)
+    print_size(fig)
     fig.tight_layout()
     fig.savefig(path, dpi=300)
 

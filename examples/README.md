@@ -1,6 +1,6 @@
-# Machine Gnostics: Laws of Nature, Encoded — example code
+# Machine Gnostics: Small Data, Big Impact — example code
 
-Runnable code for the book *Machine Gnostics: Laws of Nature, Encoded* by Dr. Nirmal Parmar, PhD.
+Runnable code for the book *Machine Gnostics: Small Data, Big Impact* by Dr. Nirmal Parmar, PhD.
 One folder per chapter. Each folder holds the script printed in the book (`lab.py`) and the output it printed when the book was checked (`output.txt`). Where a chapter has a plot, `plot.py` draws it in colour and greyscale (`*_bw.png`), using the shared style in `mgplot.py`.
 
 ## Set up

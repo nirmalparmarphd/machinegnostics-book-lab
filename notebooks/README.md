@@ -1,6 +1,6 @@
-# Machine Gnostics: Laws of Nature, Encoded — lab notebooks
+# Machine Gnostics: Small Data, Big Impact — lab notebooks
 
-Step-by-step notebooks for the labs of the book *Machine Gnostics: Laws of Nature, Encoded* by Nirmal Parmar. There is one notebook per chapter. Each one opens with the chapter title and a setup cell, explains each lab in the words of the book, runs the code in short numbered steps, and ends each lab with the output that the book prints.
+Step-by-step notebooks for the labs of the book *Machine Gnostics: Small Data, Big Impact* by Nirmal Parmar. There is one notebook per chapter. Each one opens with the chapter title and a setup cell, explains each lab in the words of the book, runs the code in short numbered steps, and ends each lab with the output that the book prints.
 
 ## How to run a notebook
 
