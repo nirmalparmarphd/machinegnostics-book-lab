@@ -61,7 +61,7 @@ for P in (COLOUR, GREY):
         for ax in (a, b):
             ax.axvspan(r["ZL"], r["ZU"], color=cols[s], alpha=0.25)
             ax.plot(X[y == s, 2], np.full((y == s).sum(), -0.04), "|", color=cols[s], ms=8)
-        b.text((r["ZL"] + r["ZU"]) / 2, 0.02, names[s], ha="center", fontsize=7)
+        b.text((r["ZL"] + r["ZU"]) / 2, 0.02 + 0.07 * (s % 2), names[s], ha="center", fontsize=7)
     for ax in (a, b):
         ax.get_legend().set_loc("upper left")
     a.set_title("(a) EGDF (automatic $S$) and its density", fontsize=10)
@@ -105,5 +105,5 @@ for P in (COLOUR, GREY):
             if j == 0: ax.set_ylabel("petal width (cm)")
             tidy(ax)
     h, l = axes[1, 0].get_legend_handles_labels()
-    fig.legend(h, l, fontsize=8, frameon=False, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.01))
+    fig.legend(h, l, fontsize=8, frameon=False, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.07))
     fig.tight_layout(rect=(0, 0.05, 1, 1)); save(fig, "regions", P)

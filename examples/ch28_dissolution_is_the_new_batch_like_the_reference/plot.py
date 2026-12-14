@@ -37,7 +37,7 @@ for P in (COLOUR, GREY):
                ls=styles[i], marker=marks[i], ms=4, mfc="white",
                label=f"{name}: f2 = {f:.1f}, {'similar' if f >= 50 else 'not similar'}")
     b.set_title("(b) Mean curve of each batch, and its f2", fontsize=10)
-    b.legend(fontsize=7.5, frameon=False, loc="lower right")
+    b.legend(fontsize=7.5, frameon=False, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.25))
     for ax in (a, b):
         ax.set_xlabel("time (minutes)"); ax.set_ylabel("drug released (% of dose)")
         ax.set_xticks(t); ax.set_ylim(0, 108); tidy(ax)
@@ -110,7 +110,7 @@ for P in (COLOUR, GREY):
         handles = ax.get_legend().legend_handles
         ax.get_legend().remove()
     top.legend(handles=handles, labels=[h.get_label() for h in handles], fontsize=8.5,
-               frameon=False, loc="center", ncol=5, handlelength=1.6)
+               frameon=False, loc="center", ncol=3, handlelength=1.6)
     save(fig, "intervals", P)
 
     # Figure: agreement, 95% CI of the mean beside the tolerance interval of Z0
@@ -144,7 +144,7 @@ for P in (COLOUR, GREY):
                Line2D([], [], color=P["true"], marker="D", ls="", ms=4, label="centre $Z_0$"),
                Patch(facecolor="none", edgecolor=P["std"], hatch="////", label="reference CI"),
                Patch(color=P["gn"], alpha=0.22, label="reference tolerance")]
-    top.legend(handles=handles, fontsize=8, frameon=False, loc="center", ncol=5, handlelength=1.8,
+    top.legend(handles=handles, fontsize=8, frameon=False, loc="center", ncol=3, handlelength=1.8,
                columnspacing=1.1)
     save(fig, "agreement", P)
 
@@ -172,6 +172,6 @@ for P in (COLOUR, GREY):
     b.set_ylabel("relevance $h_i$"); b.set_ylim(-1, 1)
     b.text(0.6, 0.93, "faster than the batch", fontsize=7.5); b.text(0.6, -0.97, "slower than the batch", fontsize=7.5)
     b.set_title("(b) Relevance of each tablet at each time", fontsize=10)
-    b.legend(fontsize=7.5, frameon=False, loc="upper center", bbox_to_anchor=(0.72, 1.0), ncol=2)
+    b.legend(fontsize=7.5, frameon=False, ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.25))
     tidy(a, b)
     save(fig, "tablets", P)

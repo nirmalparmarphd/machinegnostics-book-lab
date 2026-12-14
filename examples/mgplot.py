@@ -58,7 +58,7 @@ def print_size(fig):
         for t in (ax.title, ax._left_title, ax._right_title):
             if t.get_text():
                 _wrap_title(ax, t, r)
-    for lg in fig.legends:
+    for lg in fig.legends + [a.get_legend() for a in fig.axes if a.get_legend()]:
         while lg.get_window_extent(r).width > fig.bbox.width * 0.98 and lg._ncols > 1:
             lg.set_ncols(lg._ncols - 1)
     return twin

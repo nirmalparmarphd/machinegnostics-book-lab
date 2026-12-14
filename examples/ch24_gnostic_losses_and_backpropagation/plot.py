@@ -29,7 +29,7 @@ for P in (COLOUR, GREY):
                           (f_j - f_i, "residual entropy $f_j - f_i$", ":", P["true"])):
         a.plot(Phi, v, ls, color=c, lw=2, label=lab)
     a.set_ylim(0, 4); a.set_xlabel("uncertainty of an output $\\Phi = (\\hat y - y)/S$")
-    a.set_ylabel("term per output"); a.legend(fontsize=7.5, frameon=False, loc="upper center")
+    a.set_ylabel("term per output"); a.legend(fontsize=7.5, frameon=False, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.38))
     a.set_title("(a) What each loss adds up", fontsize=10)
     b.barh(names[::-1], mse[::-1], color=P["gn"])
     for i, v in enumerate(mse[::-1]):

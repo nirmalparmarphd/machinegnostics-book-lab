@@ -80,5 +80,5 @@ for P in (COLOUR, GREY):
     lo, hi = y.min() - 2, y.max() + 2
     a.set_ylim(lo, hi); c.set_ylim(lo, hi)
     a.legend(fontsize=7.5, frameon=False, loc="upper left")
-    b.legend(fontsize=7.5, frameon=False, loc="center right")
+    b.legend(fontsize=7.5, frameon=False, loc="upper left")
     fig.tight_layout(); save(fig, "trend", P)

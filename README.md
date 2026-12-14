@@ -1,6 +1,6 @@
-# Machine Gnostics: Laws of Nature, Encoded — book labs
+# Machine Gnostics: Small Data, Big Impact — book labs
 
-The lab code of the book *Machine Gnostics: Laws of Nature, Encoded* by Nirmal Parmar.
+The lab code of the book *Machine Gnostics: Small Data, Big Impact* by Nirmal Parmar.
 
 Machine Gnostics applies Mathematical Gnostics, the theory of uncertainty in individual data items created by Pavel Kovanic, to machine learning, deep learning and data analysis. The book builds the ideas step by step, and every chapter comes with a lab. This repository holds those labs, so you can run them yourself.
 
