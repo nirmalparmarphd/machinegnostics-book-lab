@@ -1,0 +1,5 @@
+machinegnostics 0.0.8
+intercept and slope: [2.09 2.99]
+ordinary line, intercept and slope: [2.03 2.62]
+gnostic line, intercept and slope:  [2.04 2.99]
+weights: [0.11 0.11 0.13 0.13 0.13 0.12 0.   0.11 0.09 0.08]
